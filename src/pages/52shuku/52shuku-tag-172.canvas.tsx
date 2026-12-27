@@ -1,0 +1,411 @@
+import { Page, useState, useEffect, useMemo, useRef, type CSSProperties, type ChangeEvent, withBase } from "grok/canvas";
+
+type Row = [string, string | 0, string, number, string, string, number, number | string, string, string];
+type Nav = { key: string; title: string; sub: string; url: string; current: boolean };
+
+const TITLE = "Rak Novel GL · Fanfiksi Detektif Conan";
+const SUMMARY = "Rak tag Fanfiksi Detektif Conan katalog novel GL 52shuku: 11 novel · dari yang terbaru.";
+const HEAD = "Rak Novel GL · Fanfiksi Detektif Conan";
+const SUB = "11 novel · tag Fanfiksi Detektif Conan · dari yang terbaru";
+const INFO: { total: number; range: string; shelves: number; counted: number; top: [string, number][] } | null = null;
+const NAV: Nav[] = [{"key": "home", "title": "Rak Novel GL", "sub": "Beranda katalog", "url": "/", "current": false}, {"key": "tags", "title": "Rak tag", "sub": "Semua rak tag", "url": "/#rak-tag", "current": false}, {"key": "t000", "title": "Yuri modern · Dunia hiburan", "sub": "447 novel", "url": "/52shuku/52shuku-tag-000/", "current": false}, {"key": "t001", "title": "Yuri zaman kuno", "sub": "447 novel", "url": "/52shuku/52shuku-tag-001/", "current": false}, {"key": "t002", "title": "Manis dan dimanja", "sub": "438 novel", "url": "/52shuku/52shuku-tag-002/", "current": false}, {"key": "t003", "title": "Masuk ke dunia novel", "sub": "438 novel", "url": "/52shuku/52shuku-tag-003/", "current": false}, {"key": "t004", "title": "Yuri modern", "sub": "437 novel", "url": "/52shuku/52shuku-tag-004/", "current": false}, {"key": "t005", "title": "Yuri modern · Cinta pada satu orang", "sub": "435 novel", "url": "/52shuku/52shuku-tag-005/", "current": false}, {"key": "t006", "title": "Cinta pada satu orang", "sub": "430 novel", "url": "/52shuku/52shuku-tag-006/", "current": false}, {"key": "t007", "title": "Yuri modern · Manis dan dimanja", "sub": "429 novel", "url": "/52shuku/52shuku-tag-007/", "current": false}, {"key": "t008", "title": "Kehidupan sekolah", "sub": "428 novel", "url": "/52shuku/52shuku-tag-008/", "current": false}, {"key": "t009", "title": "Jodoh yang serasi", "sub": "417 novel", "url": "/52shuku/52shuku-tag-009/", "current": false}, {"key": "t010", "title": "Dua tokoh sama-sama kuat", "sub": "407 novel", "url": "/52shuku/52shuku-tag-010/", "current": false}, {"key": "t011", "title": "Melintasi waktu · Zaman kuno", "sub": "405 novel", "url": "/52shuku/52shuku-tag-011/", "current": false}, {"key": "t012", "title": "Manis dan dimanja · Cinta pada satu orang", "sub": "394 novel", "url": "/52shuku/52shuku-tag-012/", "current": false}, {"key": "t013", "title": "Manis dan dimanja · Masuk ke dunia novel", "sub": "393 novel", "url": "/52shuku/52shuku-tag-013/", "current": false}, {"key": "t014", "title": "Sistem", "sub": "390 novel", "url": "/52shuku/52shuku-tag-014/", "current": false}, {"key": "t015", "title": "Rujuk kembali", "sub": "378 novel", "url": "/52shuku/52shuku-tag-015/", "current": false}, {"key": "t016", "title": "Dunia hiburan · Manis dan dimanja", "sub": "367 novel", "url": "/52shuku/52shuku-tag-016/", "current": false}, {"key": "t017", "title": "CEO keluarga kaya", "sub": "364 novel", "url": "/52shuku/52shuku-tag-017/", "current": false}, {"key": "t018", "title": "Pasangan lebih muda", "sub": "364 novel", "url": "/52shuku/52shuku-tag-018/", "current": false}, {"key": "t019", "title": "Tokoh utama uke", "sub": "356 novel", "url": "/52shuku/52shuku-tag-019/", "current": false}, {"key": "t020", "title": "Melintasi waktu · Yuri modern", "sub": "340 novel", "url": "/52shuku/52shuku-tag-020/", "current": false}, {"key": "t021", "title": "Saling seme", "sub": "333 novel", "url": "/52shuku/52shuku-tag-021/", "current": false}, {"key": "t022", "title": "Jodoh yang serasi · Manis dan dimanja", "sub": "324 novel", "url": "/52shuku/52shuku-tag-022/", "current": false}, {"key": "t023", "title": "Penyelamatan", "sub": "313 novel", "url": "/52shuku/52shuku-tag-023/", "current": false}, {"key": "t024", "title": "Xianxia", "sub": "307 novel", "url": "/52shuku/52shuku-tag-024/", "current": false}, {"key": "t025", "title": "Tokoh utama seme", "sub": "306 novel", "url": "/52shuku/52shuku-tag-025/", "current": false}, {"key": "t026", "title": "Lintas dunia cepat", "sub": "298 novel", "url": "/52shuku/52shuku-tag-026/", "current": false}, {"key": "t027", "title": "Kisah gaib", "sub": "287 novel", "url": "/52shuku/52shuku-tag-027/", "current": false}, {"key": "t028", "title": "Manis dan dimanja · Lintas dunia cepat", "sub": "270 novel", "url": "/52shuku/52shuku-tag-028/", "current": false}, {"key": "t029", "title": "Melintasi waktu · Masuk ke dunia novel", "sub": "258 novel", "url": "/52shuku/52shuku-tag-029/", "current": false}, {"key": "t030", "title": "Wanita dewasa anggun", "sub": "248 novel", "url": "/52shuku/52shuku-tag-030/", "current": false}, {"key": "t031", "title": "Kehidupan kota", "sub": "245 novel", "url": "/52shuku/52shuku-tag-031/", "current": false}, {"key": "t032", "title": "Cinta pada satu orang · Jodoh yang serasi", "sub": "244 novel", "url": "/52shuku/52shuku-tag-032/", "current": false}, {"key": "t033", "title": "Variety show", "sub": "243 novel", "url": "/52shuku/52shuku-tag-033/", "current": false}, {"key": "t034", "title": "Musuh yang jadi kekasih", "sub": "242 novel", "url": "/52shuku/52shuku-tag-034/", "current": false}, {"key": "t035", "title": "Manis dan dimanja · ABO", "sub": "237 novel", "url": "/52shuku/52shuku-tag-035/", "current": false}, {"key": "t036", "title": "Sistem · Lintas dunia cepat", "sub": "237 novel", "url": "/52shuku/52shuku-tag-036/", "current": false}, {"key": "t037", "title": "Tokoh pendukung wanita", "sub": "237 novel", "url": "/52shuku/52shuku-tag-037/", "current": false}, {"key": "t038", "title": "Yuri modern · Kehidupan kota", "sub": "234 novel", "url": "/52shuku/52shuku-tag-038/", "current": false}, {"key": "t039", "title": "Rujuk kembali · Cinta pada satu orang", "sub": "225 novel", "url": "/52shuku/52shuku-tag-039/", "current": false}, {"key": "t040", "title": "ABO", "sub": "224 novel", "url": "/52shuku/52shuku-tag-040/", "current": false}, {"key": "t041", "title": "Pasangan lebih muda · Manis dan dimanja", "sub": "224 novel", "url": "/52shuku/52shuku-tag-041/", "current": false}, {"key": "t042", "title": "Bertani dan membangun hidup", "sub": "218 novel", "url": "/52shuku/52shuku-tag-042/", "current": false}, {"key": "t043", "title": "Wanita menyamar jadi pria", "sub": "216 novel", "url": "/52shuku/52shuku-tag-043/", "current": false}, {"key": "t044", "title": "Dunia hiburan", "sub": "215 novel", "url": "/52shuku/52shuku-tag-044/", "current": false}, {"key": "t045", "title": "Yuri modern · Masuk ke dunia novel", "sub": "213 novel", "url": "/52shuku/52shuku-tag-045/", "current": false}, {"key": "t046", "title": "Dua tokoh sama-sama kuat · Manis dan dimanja", "sub": "205 novel", "url": "/52shuku/52shuku-tag-046/", "current": false}, {"key": "t047", "title": "Menyesal setelah ditinggal", "sub": "201 novel", "url": "/52shuku/52shuku-tag-047/", "current": false}, {"key": "t048", "title": "Cinta diam-diam", "sub": "200 novel", "url": "/52shuku/52shuku-tag-048/", "current": false}, {"key": "t049", "title": "Yuri zaman kuno · Manis dan dimanja", "sub": "200 novel", "url": "/52shuku/52shuku-tag-049/", "current": false}, {"key": "t050", "title": "Ruang dimensi pribadi", "sub": "195 novel", "url": "/52shuku/52shuku-tag-050/", "current": false}, {"key": "t051", "title": "Melahirkan anak", "sub": "181 novel", "url": "/52shuku/52shuku-tag-051/", "current": false}, {"key": "t052", "title": "Terlahir kembali · Zaman kuno", "sub": "179 novel", "url": "/52shuku/52shuku-tag-052/", "current": false}, {"key": "t053", "title": "Tokoh tumbal", "sub": "168 novel", "url": "/52shuku/52shuku-tag-053/", "current": false}, {"key": "t054", "title": "Melintasi waktu · Sistem", "sub": "164 novel", "url": "/52shuku/52shuku-tag-054/", "current": false}, {"key": "t055", "title": "Teman masa kecil", "sub": "155 novel", "url": "/52shuku/52shuku-tag-055/", "current": false}, {"key": "t056", "title": "Cinta penuh derita", "sub": "148 novel", "url": "/52shuku/52shuku-tag-056/", "current": false}, {"key": "t057", "title": "Nikah dulu, cinta kemudian", "sub": "143 novel", "url": "/52shuku/52shuku-tag-057/", "current": false}, {"key": "t058", "title": "Penggoda", "sub": "130 novel", "url": "/52shuku/52shuku-tag-058/", "current": false}, {"key": "t059", "title": "Disukai semua orang", "sub": "127 novel", "url": "/52shuku/52shuku-tag-059/", "current": false}, {"key": "t060", "title": "Terlahir kembali · Dunia hiburan", "sub": "127 novel", "url": "/52shuku/52shuku-tag-060/", "current": false}, {"key": "t061", "title": "Terlahir kembali · Yuri modern", "sub": "127 novel", "url": "/52shuku/52shuku-tag-061/", "current": false}, {"key": "t062", "title": "Kiamat", "sub": "121 novel", "url": "/52shuku/52shuku-tag-062/", "current": false}, {"key": "t063", "title": "Melintasi waktu", "sub": "120 novel", "url": "/52shuku/52shuku-tag-063/", "current": false}, {"key": "t064", "title": "Misteri", "sub": "117 novel", "url": "/52shuku/52shuku-tag-064/", "current": false}, {"key": "t065", "title": "Fanfiksi Harry Potter", "sub": "108 novel", "url": "/52shuku/52shuku-tag-065/", "current": false}, {"key": "t066", "title": "Masuk ke dunia novel · Sistem", "sub": "108 novel", "url": "/52shuku/52shuku-tag-066/", "current": false}, {"key": "t067", "title": "Pasangan lebih muda · Yuri modern", "sub": "108 novel", "url": "/52shuku/52shuku-tag-067/", "current": false}, {"key": "t068", "title": "Bunga di puncak (sosok dingin)", "sub": "106 novel", "url": "/52shuku/52shuku-tag-068/", "current": false}, {"key": "t069", "title": "Siaran langsung", "sub": "105 novel", "url": "/52shuku/52shuku-tag-069/", "current": false}, {"key": "t070", "title": "Kuliner", "sub": "101 novel", "url": "/52shuku/52shuku-tag-070/", "current": false}, {"key": "t071", "title": "Dua tokoh sama-sama kuat · Yuri modern", "sub": "100 novel", "url": "/52shuku/52shuku-tag-071/", "current": false}, {"key": "t072", "title": "Cinta dan benci", "sub": "98 novel", "url": "/52shuku/52shuku-tag-072/", "current": false}, {"key": "t073", "title": "Manis dan dimanja · Masuk ke dunia novel · Yuri modern", "sub": "97 novel", "url": "/52shuku/52shuku-tag-073/", "current": false}, {"key": "t074", "title": "Dunia hiburan · Rujuk kembali", "sub": "95 novel", "url": "/52shuku/52shuku-tag-074/", "current": false}, {"key": "t075", "title": "Dunia kerja", "sub": "95 novel", "url": "/52shuku/52shuku-tag-075/", "current": false}, {"key": "t076", "title": "Manis dan dimanja · Cinta pada satu orang · Yuri modern", "sub": "95 novel", "url": "/52shuku/52shuku-tag-076/", "current": false}, {"key": "t077", "title": "CEO dominan", "sub": "94 novel", "url": "/52shuku/52shuku-tag-077/", "current": false}, {"key": "t078", "title": "Tokoh wanita kuat", "sub": "90 novel", "url": "/52shuku/52shuku-tag-078/", "current": false}, {"key": "t079", "title": "Bangkit dari keterpurukan", "sub": "87 novel", "url": "/52shuku/52shuku-tag-079/", "current": false}, {"key": "t080", "title": "Kekasih yang setia", "sub": "87 novel", "url": "/52shuku/52shuku-tag-080/", "current": false}, {"key": "t081", "title": "Identitas rahasia", "sub": "85 novel", "url": "/52shuku/52shuku-tag-081/", "current": false}, {"key": "t082", "title": "Pemalas", "sub": "85 novel", "url": "/52shuku/52shuku-tag-082/", "current": false}, {"key": "t083", "title": "Pewaris sejati dan palsu", "sub": "85 novel", "url": "/52shuku/52shuku-tag-083/", "current": false}, {"key": "t084", "title": "Dua tokoh sama-sama kuat · Cinta pada satu orang", "sub": "83 novel", "url": "/52shuku/52shuku-tag-084/", "current": false}, {"key": "t085", "title": "Hubungan kontrak", "sub": "82 novel", "url": "/52shuku/52shuku-tag-085/", "current": false}, {"key": "t086", "title": "Antariksa", "sub": "81 novel", "url": "/52shuku/52shuku-tag-086/", "current": false}, {"key": "t087", "title": "Manis dan dimanja · Kehidupan sekolah", "sub": "78 novel", "url": "/52shuku/52shuku-tag-087/", "current": false}, {"key": "t088", "title": "Terlahir kembali · Manis dan dimanja", "sub": "75 novel", "url": "/52shuku/52shuku-tag-088/", "current": false}, {"key": "t089", "title": "Yuri zaman kuno · Wanita menyamar jadi pria", "sub": "73 novel", "url": "/52shuku/52shuku-tag-089/", "current": false}, {"key": "t090", "title": "Terlahir kembali · Masuk ke dunia novel", "sub": "72 novel", "url": "/52shuku/52shuku-tag-090/", "current": false}, {"key": "t091", "title": "Balas dendam", "sub": "69 novel", "url": "/52shuku/52shuku-tag-091/", "current": false}, {"key": "t092", "title": "Yuri zaman kuno · Cinta pada satu orang", "sub": "68 novel", "url": "/52shuku/52shuku-tag-092/", "current": false}, {"key": "t093", "title": "Manis dan dimanja · Cinta pada satu orang · Dunia hiburan", "sub": "66 novel", "url": "/52shuku/52shuku-tag-093/", "current": false}, {"key": "t094", "title": "Kehilangan ingatan", "sub": "65 novel", "url": "/52shuku/52shuku-tag-094/", "current": false}, {"key": "t095", "title": "Cinta pada satu orang · Masuk ke dunia novel", "sub": "62 novel", "url": "/52shuku/52shuku-tag-095/", "current": false}, {"key": "t096", "title": "Terlahir kembali", "sub": "62 novel", "url": "/52shuku/52shuku-tag-096/", "current": false}, {"key": "t097", "title": "Cinta pertama yang tak terlupakan", "sub": "59 novel", "url": "/52shuku/52shuku-tag-097/", "current": false}, {"key": "t098", "title": "Hewan peliharaan lucu", "sub": "59 novel", "url": "/52shuku/52shuku-tag-098/", "current": false}, {"key": "t099", "title": "Ajang pencarian bakat", "sub": "57 novel", "url": "/52shuku/52shuku-tag-099/", "current": false}, {"key": "t100", "title": "Permainan tanpa batas", "sub": "57 novel", "url": "/52shuku/52shuku-tag-100/", "current": false}, {"key": "t101", "title": "Dari zaman kuno ke masa kini", "sub": "56 novel", "url": "/52shuku/52shuku-tag-101/", "current": false}, {"key": "t102", "title": "Dua tokoh sama-sama kuat · Yuri zaman kuno", "sub": "56 novel", "url": "/52shuku/52shuku-tag-102/", "current": false}, {"key": "t103", "title": "Yuri modern · Rujuk kembali", "sub": "55 novel", "url": "/52shuku/52shuku-tag-103/", "current": false}, {"key": "t104", "title": "Dunia persilatan", "sub": "54 novel", "url": "/52shuku/52shuku-tag-104/", "current": false}, {"key": "t105", "title": "Zombie", "sub": "54 novel", "url": "/52shuku/52shuku-tag-105/", "current": false}, {"key": "t106", "title": "Pengganti", "sub": "51 novel", "url": "/52shuku/52shuku-tag-106/", "current": false}, {"key": "t107", "title": "Yuri modern · Kehidupan sekolah", "sub": "51 novel", "url": "/52shuku/52shuku-tag-107/", "current": false}, {"key": "t108", "title": "Lidah tajam", "sub": "47 novel", "url": "/52shuku/52shuku-tag-108/", "current": false}, {"key": "t109", "title": "Gim daring", "sub": "45 novel", "url": "/52shuku/52shuku-tag-109/", "current": false}, {"key": "t110", "title": "Yuri modern · Tokoh utama uke", "sub": "45 novel", "url": "/52shuku/52shuku-tag-110/", "current": false}, {"key": "t111", "title": "Nikah rahasia", "sub": "44 novel", "url": "/52shuku/52shuku-tag-111/", "current": false}, {"key": "t112", "title": "Yuri zaman kuno · Yuri modern", "sub": "44 novel", "url": "/52shuku/52shuku-tag-112/", "current": false}, {"key": "t113", "title": "Cerita era lampau", "sub": "43 novel", "url": "/52shuku/52shuku-tag-113/", "current": false}, {"key": "t114", "title": "Fantasi Barat", "sub": "41 novel", "url": "/52shuku/52shuku-tag-114/", "current": false}, {"key": "t115", "title": "Cinta pada satu orang · Pasangan lebih muda", "sub": "40 novel", "url": "/52shuku/52shuku-tag-115/", "current": false}, {"key": "t116", "title": "Anak kesayangan langit", "sub": "39 novel", "url": "/52shuku/52shuku-tag-116/", "current": false}, {"key": "t117", "title": "Putri duyung", "sub": "39 novel", "url": "/52shuku/52shuku-tag-117/", "current": false}, {"key": "t118", "title": "Guru dan murid", "sub": "38 novel", "url": "/52shuku/52shuku-tag-118/", "current": false}, {"key": "t119", "title": "Intrik istana", "sub": "36 novel", "url": "/52shuku/52shuku-tag-119/", "current": false}, {"key": "t120", "title": "Licik di balik senyum", "sub": "36 novel", "url": "/52shuku/52shuku-tag-120/", "current": false}, {"key": "t121", "title": "Nikah kilat", "sub": "36 novel", "url": "/52shuku/52shuku-tag-121/", "current": false}, {"key": "t122", "title": "Yandere", "sub": "36 novel", "url": "/52shuku/52shuku-tag-122/", "current": false}, {"key": "t123", "title": "Melintasi waktu · Kiamat dan antariksa", "sub": "35 novel", "url": "/52shuku/52shuku-tag-123/", "current": false}, {"key": "t124", "title": "Vampir", "sub": "35 novel", "url": "/52shuku/52shuku-tag-124/", "current": false}, {"key": "t125", "title": "Era Republik Tiongkok", "sub": "34 novel", "url": "/52shuku/52shuku-tag-125/", "current": false}, {"key": "t126", "title": "Kencan daring", "sub": "34 novel", "url": "/52shuku/52shuku-tag-126/", "current": false}, {"key": "t127", "title": "Kultivasi", "sub": "33 novel", "url": "/52shuku/52shuku-tag-127/", "current": false}, {"key": "t128", "title": "Manis dan dimanja · Bertani dan membangun hidup", "sub": "33 novel", "url": "/52shuku/52shuku-tag-128/", "current": false}, {"key": "t129", "title": "Terlahir kembali · Kiamat dan antariksa", "sub": "32 novel", "url": "/52shuku/52shuku-tag-129/", "current": false}, {"key": "t130", "title": "Intrik kekuasaan", "sub": "29 novel", "url": "/52shuku/52shuku-tag-130/", "current": false}, {"key": "t131", "title": "Yuri modern · Sistem", "sub": "28 novel", "url": "/52shuku/52shuku-tag-131/", "current": false}, {"key": "t132", "title": "Robot tempur", "sub": "27 novel", "url": "/52shuku/52shuku-tag-132/", "current": false}, {"key": "t133", "title": "Siluman rubah", "sub": "27 novel", "url": "/52shuku/52shuku-tag-133/", "current": false}, {"key": "t134", "title": "Reuni setelah lama berpisah", "sub": "26 novel", "url": "/52shuku/52shuku-tag-134/", "current": false}, {"key": "t135", "title": "Dunia pascakiamat tandus", "sub": "25 novel", "url": "/52shuku/52shuku-tag-135/", "current": false}, {"key": "t136", "title": "Kepribadian ganda", "sub": "25 novel", "url": "/52shuku/52shuku-tag-136/", "current": false}, {"key": "t137", "title": "Manis dan dimanja · Sistem", "sub": "25 novel", "url": "/52shuku/52shuku-tag-137/", "current": false}, {"key": "t138", "title": "Keduanya terlahir kembali", "sub": "24 novel", "url": "/52shuku/52shuku-tag-138/", "current": false}, {"key": "t139", "title": "Melintasi waktu · ABO", "sub": "24 novel", "url": "/52shuku/52shuku-tag-139/", "current": false}, {"key": "t140", "title": "Metafisika", "sub": "23 novel", "url": "/52shuku/52shuku-tag-140/", "current": false}, {"key": "t141", "title": "Guru", "sub": "22 novel", "url": "/52shuku/52shuku-tag-141/", "current": false}, {"key": "t142", "title": "Manis dan dimanja · CEO keluarga kaya", "sub": "22 novel", "url": "/52shuku/52shuku-tag-142/", "current": false}, {"key": "t143", "title": "Melintasi waktu · Wanita menyamar jadi pria", "sub": "22 novel", "url": "/52shuku/52shuku-tag-143/", "current": false}, {"key": "t144", "title": "Dokter", "sub": "21 novel", "url": "/52shuku/52shuku-tag-144/", "current": false}, {"key": "t145", "title": "Fantasi oriental", "sub": "21 novel", "url": "/52shuku/52shuku-tag-145/", "current": false}, {"key": "t146", "title": "Manis dan dimanja · Xianxia", "sub": "21 novel", "url": "/52shuku/52shuku-tag-146/", "current": false}, {"key": "t147", "title": "Berganti jenis kelamin", "sub": "20 novel", "url": "/52shuku/52shuku-tag-147/", "current": false}, {"key": "t148", "title": "Lintas anime", "sub": "20 novel", "url": "/52shuku/52shuku-tag-148/", "current": false}, {"key": "t149", "title": "Melintasi waktu · Melahirkan anak", "sub": "20 novel", "url": "/52shuku/52shuku-tag-149/", "current": false}, {"key": "t150", "title": "Esports", "sub": "19 novel", "url": "/52shuku/52shuku-tag-150/", "current": false}, {"key": "t151", "title": "Fanfiksi Naruto", "sub": "19 novel", "url": "/52shuku/52shuku-tag-151/", "current": false}, {"key": "t152", "title": "Fanfiksi Prince of Tennis", "sub": "19 novel", "url": "/52shuku/52shuku-tag-152/", "current": false}, {"key": "t153", "title": "Investigasi kriminal", "sub": "19 novel", "url": "/52shuku/52shuku-tag-153/", "current": false}, {"key": "t154", "title": "Tukar jiwa", "sub": "19 novel", "url": "/52shuku/52shuku-tag-154/", "current": false}, {"key": "t155", "title": "Membaca pikiran", "sub": "18 novel", "url": "/52shuku/52shuku-tag-155/", "current": false}, {"key": "t156", "title": "Mengelola usaha", "sub": "18 novel", "url": "/52shuku/52shuku-tag-156/", "current": false}, {"key": "t157", "title": "Terlahir kembali · Sistem", "sub": "18 novel", "url": "/52shuku/52shuku-tag-157/", "current": false}, {"key": "t158", "title": "Dunia hiburan Korea", "sub": "17 novel", "url": "/52shuku/52shuku-tag-158/", "current": false}, {"key": "t159", "title": "Manis dan dimanja · Tokoh utama uke", "sub": "17 novel", "url": "/52shuku/52shuku-tag-159/", "current": false}, {"key": "t160", "title": "Yuri modern · CEO keluarga kaya", "sub": "17 novel", "url": "/52shuku/52shuku-tag-160/", "current": false}, {"key": "t161", "title": "Dunia perempuan berkuasa", "sub": "16 novel", "url": "/52shuku/52shuku-tag-161/", "current": false}, {"key": "t162", "title": "Terlahir kembali · Bertani dan membangun hidup", "sub": "16 novel", "url": "/52shuku/52shuku-tag-162/", "current": false}, {"key": "t163", "title": "Dibenci semua orang", "sub": "15 novel", "url": "/52shuku/52shuku-tag-163/", "current": false}, {"key": "t164", "title": "Idola", "sub": "14 novel", "url": "/52shuku/52shuku-tag-164/", "current": false}, {"key": "t165", "title": "Kesayangan semua orang", "sub": "14 novel", "url": "/52shuku/52shuku-tag-165/", "current": false}, {"key": "t166", "title": "Cthulhu", "sub": "13 novel", "url": "/52shuku/52shuku-tag-166/", "current": false}, {"key": "t167", "title": "Fanfiksi Impian Paviliun Merah", "sub": "13 novel", "url": "/52shuku/52shuku-tag-167/", "current": false}, {"key": "t168", "title": "Olahraga", "sub": "13 novel", "url": "/52shuku/52shuku-tag-168/", "current": false}, {"key": "t169", "title": "Seleb internet", "sub": "13 novel", "url": "/52shuku/52shuku-tag-169/", "current": false}, {"key": "t170", "title": "Sentinel dan Guide", "sub": "12 novel", "url": "/52shuku/52shuku-tag-170/", "current": false}, {"key": "t171", "title": "Dunia mode", "sub": "11 novel", "url": "/52shuku/52shuku-tag-171/", "current": false}, {"key": "t172", "title": "Fanfiksi Detektif Conan", "sub": "11 novel", "url": "/52shuku/52shuku-tag-172/", "current": true}, {"key": "t173", "title": "Membangun infrastruktur", "sub": "11 novel", "url": "/52shuku/52shuku-tag-173/", "current": false}, {"key": "t174", "title": "Lintas film Barat", "sub": "10 novel", "url": "/52shuku/52shuku-tag-174/", "current": false}, {"key": "t175", "title": "Terlahir kembali · Wanita menyamar jadi pria", "sub": "10 novel", "url": "/52shuku/52shuku-tag-175/", "current": false}, {"key": "t176", "title": "Zaman purba mitologis", "sub": "10 novel", "url": "/52shuku/52shuku-tag-176/", "current": false}, {"key": "t177", "title": "Intrik rumah tangga bangsawan", "sub": "9 novel", "url": "/52shuku/52shuku-tag-177/", "current": false}, {"key": "t178", "title": "Juara kelas", "sub": "8 novel", "url": "/52shuku/52shuku-tag-178/", "current": false}, {"key": "t179", "title": "Merebut paksa", "sub": "8 novel", "url": "/52shuku/52shuku-tag-179/", "current": false}, {"key": "t180", "title": "Terlahir kembali · Balas dendam", "sub": "8 novel", "url": "/52shuku/52shuku-tag-180/", "current": false}, {"key": "t181", "title": "Ujian kekaisaran", "sub": "8 novel", "url": "/52shuku/52shuku-tag-181/", "current": false}, {"key": "t182", "title": "Bangsa serangga", "sub": "7 novel", "url": "/52shuku/52shuku-tag-182/", "current": false}, {"key": "t183", "title": "Pengacara", "sub": "7 novel", "url": "/52shuku/52shuku-tag-183/", "current": false}];
+const TAGS: string[] = ["Yuri modern · Dunia hiburan", "Yuri zaman kuno", "Manis dan dimanja", "Masuk ke dunia novel", "Yuri modern", "Yuri modern · Cinta pada satu orang", "Cinta pada satu orang", "Yuri modern · Manis dan dimanja", "Kehidupan sekolah", "Jodoh yang serasi", "Dua tokoh sama-sama kuat", "Melintasi waktu · Zaman kuno", "Manis dan dimanja · Cinta pada satu orang", "Manis dan dimanja · Masuk ke dunia novel", "Sistem", "Rujuk kembali", "Dunia hiburan · Manis dan dimanja", "CEO keluarga kaya", "Pasangan lebih muda", "Tokoh utama uke", "Melintasi waktu · Yuri modern", "Saling seme", "Jodoh yang serasi · Manis dan dimanja", "Penyelamatan", "Xianxia", "Tokoh utama seme", "Lintas dunia cepat", "Kisah gaib", "Manis dan dimanja · Lintas dunia cepat", "Melintasi waktu · Masuk ke dunia novel", "Wanita dewasa anggun", "Kehidupan kota", "Cinta pada satu orang · Jodoh yang serasi", "Variety show", "Musuh yang jadi kekasih", "Manis dan dimanja · ABO", "Sistem · Lintas dunia cepat", "Tokoh pendukung wanita", "Yuri modern · Kehidupan kota", "Rujuk kembali · Cinta pada satu orang", "ABO", "Pasangan lebih muda · Manis dan dimanja", "Bertani dan membangun hidup", "Wanita menyamar jadi pria", "Dunia hiburan", "Yuri modern · Masuk ke dunia novel", "Dua tokoh sama-sama kuat · Manis dan dimanja", "Menyesal setelah ditinggal", "Cinta diam-diam", "Yuri zaman kuno · Manis dan dimanja", "Ruang dimensi pribadi", "Melahirkan anak", "Terlahir kembali · Zaman kuno", "Tokoh tumbal", "Melintasi waktu · Sistem", "Teman masa kecil", "Cinta penuh derita", "Nikah dulu, cinta kemudian", "Penggoda", "Disukai semua orang", "Terlahir kembali · Dunia hiburan", "Terlahir kembali · Yuri modern", "Kiamat", "Melintasi waktu", "Misteri", "Fanfiksi Harry Potter", "Masuk ke dunia novel · Sistem", "Pasangan lebih muda · Yuri modern", "Bunga di puncak (sosok dingin)", "Siaran langsung", "Kuliner", "Dua tokoh sama-sama kuat · Yuri modern", "Cinta dan benci", "Manis dan dimanja · Masuk ke dunia novel · Yuri modern", "Dunia hiburan · Rujuk kembali", "Dunia kerja", "Manis dan dimanja · Cinta pada satu orang · Yuri modern", "CEO dominan", "Tokoh wanita kuat", "Bangkit dari keterpurukan", "Kekasih yang setia", "Identitas rahasia", "Pemalas", "Pewaris sejati dan palsu", "Dua tokoh sama-sama kuat · Cinta pada satu orang", "Hubungan kontrak", "Antariksa", "Manis dan dimanja · Kehidupan sekolah", "Terlahir kembali · Manis dan dimanja", "Yuri zaman kuno · Wanita menyamar jadi pria", "Terlahir kembali · Masuk ke dunia novel", "Balas dendam", "Yuri zaman kuno · Cinta pada satu orang", "Manis dan dimanja · Cinta pada satu orang · Dunia hiburan", "Kehilangan ingatan", "Cinta pada satu orang · Masuk ke dunia novel", "Terlahir kembali", "Cinta pertama yang tak terlupakan", "Hewan peliharaan lucu", "Ajang pencarian bakat", "Permainan tanpa batas", "Dari zaman kuno ke masa kini", "Dua tokoh sama-sama kuat · Yuri zaman kuno", "Yuri modern · Rujuk kembali", "Dunia persilatan", "Zombie", "Pengganti", "Yuri modern · Kehidupan sekolah", "Lidah tajam", "Gim daring", "Yuri modern · Tokoh utama uke", "Nikah rahasia", "Yuri zaman kuno · Yuri modern", "Cerita era lampau", "Fantasi Barat", "Cinta pada satu orang · Pasangan lebih muda", "Anak kesayangan langit", "Putri duyung", "Guru dan murid", "Intrik istana", "Licik di balik senyum", "Nikah kilat", "Yandere", "Melintasi waktu · Kiamat dan antariksa", "Vampir", "Era Republik Tiongkok", "Kencan daring", "Kultivasi", "Manis dan dimanja · Bertani dan membangun hidup", "Terlahir kembali · Kiamat dan antariksa", "Intrik kekuasaan", "Yuri modern · Sistem", "Robot tempur", "Siluman rubah", "Reuni setelah lama berpisah", "Dunia pascakiamat tandus", "Kepribadian ganda", "Manis dan dimanja · Sistem", "Keduanya terlahir kembali", "Melintasi waktu · ABO", "Metafisika", "Guru", "Manis dan dimanja · CEO keluarga kaya", "Melintasi waktu · Wanita menyamar jadi pria", "Dokter", "Fantasi oriental", "Manis dan dimanja · Xianxia", "Berganti jenis kelamin", "Lintas anime", "Melintasi waktu · Melahirkan anak", "Esports", "Fanfiksi Naruto", "Fanfiksi Prince of Tennis", "Investigasi kriminal", "Tukar jiwa", "Membaca pikiran", "Mengelola usaha", "Terlahir kembali · Sistem", "Dunia hiburan Korea", "Manis dan dimanja · Tokoh utama uke", "Yuri modern · CEO keluarga kaya", "Dunia perempuan berkuasa", "Terlahir kembali · Bertani dan membangun hidup", "Dibenci semua orang", "Idola", "Kesayangan semua orang", "Cthulhu", "Fanfiksi Impian Paviliun Merah", "Olahraga", "Seleb internet", "Sentinel dan Guide", "Dunia mode", "Fanfiksi Detektif Conan", "Membangun infrastruktur", "Lintas film Barat", "Terlahir kembali · Wanita menyamar jadi pria", "Zaman purba mitologis", "Intrik rumah tangga bangsawan", "Juara kelas", "Merebut paksa", "Terlahir kembali · Balas dendam", "Ujian kekaisaran", "Bangsa serangga", "Pengacara"];
+const GENRES: string[] = ["Kuno","Modern","Fantasi","Fanfiksi","Lintas dunia","Kiamat & sci-fi","Lainnya"];
+const ROWS: Row[] = [["[Fanfiksi Conan] Simulator kehidupan! Tapi terbangun di kilang anggur", "[Conan Fanfiksi] Simulator kehidupan! Tapi dia pergi ke kilang anggur", "Wu Wang Yan Ci", 0, "19.172.137.14.54", "260401", 1342, 90, "Gao Liang: Alur cerita romantis dimulai pada usia 19 tahun!\n\nAda pengaturan pribadi, keduanya bersih 1 lawan 1\n\nKekasih yang lebih tua, wanita nakal, penggoda x semee yang konyol dan menghibur\n\nTipe memancing yang licik vs. rasional dan berpikiran jernih\n\nCP Sekunder: Xiao Ai X (karakter asli) pembunuh yang emosional lambat, berwajah dingin, dan lucu tanpa pengertian\n\nSuatu hari, sebuah permainan bernama \"Life Simulator\" tiba-tiba muncul di ponsel Xia Qian seperti virus.\n\nUntuk melihat betapa buruknya permainan ini, dia terus bermain dan bahkan menghabiskan 16 yuan besar untuk menambah semuanya!\n\nMusim panas. Pemberontak di mana-mana. Orang bodoh punya lebih banyak uang. Qian: \"...... Jangan khawatir, aku punya ritme sendiri. ”\n\n[Selamat datang di Life Simulator! 】\n\nTiba-tiba muncul barisan karakter merah darah!\n\n[Kamu lahir dari keluarga kaya. ]\n\n[Di pesta ulang tahun pertama, seorang wanita pirang cantik berjalan dengan anggun, tersenyum, dan mencubit pipimu. Kamu memilih—]\n\n[A tertawa dan meraih jarinya, B menangis sambil menepis tangannya]\n\nXia Qian: AAA! Wanita cantik berpelukan erat!!\n\nBaru jauh kemudian dia mengetahuinya...... Wanita ini adalah mawar yang dipenuhi duri—memukau dan menawan, menarik orang lebih dekat, namun juga berbahaya dan mematikan.\n\nTapi dia dengan keras kepala mendekat, memeluknya erat meski ditusuk sampai berdarah.\n\n[Kamu berumur lima tahun, kamu diculik. ]\n\n[Pria berbaju hitam memaksa kamu belajar berbagai pengetahuan hukum pidana. Kalau kamu tidak bisa menyelesaikannya dalam tiga tahun, mereka akan membunuhmu.] ]\n\nXia Qian: ......? (Pria kulit hitam dengan face.jpg bingung)\n\n[Kamu belajar semuanya di usia enam dan menarik perhatian beberapa orang. ]\n\n[Permainan resmi dimulai!]\n\nApa-apaan ini? Resmi mulai?! Tunggu—\n\nJadi, entah kenapa, dia bermigrasi ke dalamnya.\n\nBermigrasi ke organisasi kulit hitam di mana gagal ujian berarti kematian—terserah, karena nama sandinya anggur, sebut saja distilery!\n\nSelain sistem permainan, dia juga memiliki fitur tambahan—menarik kartu dengan mengumpulkan poin emosional orang lain.\n\n[Kartu Pengembalian (SSR)]\n\n[Tiga Jawaban (SSR)]\n\n[Polar Filter (SR)]\n\n[Penyembunyian (SR)]\n\n[Pisau bedah (SR) dikendalikan oleh kekuatan mental]\n\n……\n\nMelihat berbagai properti di gudang, Xia Qian memperlihatkan senyum lucu (yang menyeramkan).\n\nTunggu, apa sih ini [pakaian dalam Vermouth] ......?\n\n——\n\nXia Qian, yang bermain di merah dan hitam, menjalani perjalanan yang mulus, namun mengalami kemunduran melawan Red Tokoh utama.\n\nSaat pertama kali bertemu, Xia Qian sedang makan pencuci mulut. Kudo: \"Makan kue dengan senyum aneh—apakah dia benar-benar makan kue......\n\nDi depan roller coaster, Kudo: Tatapan orang ini menakutkan! Aura pembunuh ini pasti telah membunuh banyak orang!\n\nSetelah mengecilkan tubuhnya, dia melihat Xia Qian muncul di Badan Detektif Mouri, langsung merasa seperti jatuh ke ruang bawah tanah es: semuanya sudah selesai...... Xiaolan, aku yang melakukan ini padamu!!\n\nXia Qian: Sial, kartu SR benar-benar menusukku dari belakang (senyum)\n\nNamun Tokoh utama benar-benar sesuai reputasinya—nilai emosionalnya yang meledak sangat tinggi...... Apa yang bisa dia lakukan jika dia tertipu oleh filter dunia bawah? Aku hanya bisa memanfaatkan kesempatan untuk menghasilkan kekayaan~\n\n——\n\nTeater Mini: Tentang Hobi Saudari Bei—\n\nBermain peran dengan anak-anak di depan orang lain, melakukan aksi mendebarkan dan terlarang, terus-menerus membuat anak-anak malu dan malu, melihatnya tampak menyedihkan dari daun telinga yang halus hingga tengkuk, matanya yang gelap basah.\n\nTentang kesan orang terhadap Cointreau—\n\nGin: Anak kecil yang menyenangkan.\n\nVodka: Bahkan lebih menyimpang dari kakak laki-laki!\n\nAtur semua orang: bos super menakutkan yang membunuh dengan senyum!!\n\nConan: Agak menakutkan, kakak perempuan yang nakal tapi berhati baik.\n\nAnggota Red Side: Gadis malang yang diculik ke dalam organisasi sejak kecil—mereka harus menyelamatkannya!!\n\nXia Qian: Hehe~ Hidup itu seperti sebuah drama, semuanya tergantung pada kemampuan akting~\n\nWanita pirang itu menariknya kembali ke bawah selimut, menyipitkan mata sambil mencium bibirnya. Suaranya serak dan seksi saat baru bangun: \"Sayang, bukankah kamu sudah cukup berhubungan seks tadi malam?\" Sangat energik. ”\n\n——\n\nT: Bagaimana Anda bisa mendapatkan kepercayaan dari kedua pihak merah dan hitam sekaligus?\n\nJawaban: Sisi hitam kadang tidak terduga dan kadang acuh tak acuh sebagai penyimpang, menggoda dan menggoda anggota organisasi misterius; Sisi merah adalah si kecil yang menyedihkan dengan hati terbelah dan selera humor nakal, menakuti sisi merah Tokoh utama sebelum berperan sebagai korban.\n\nMemilih jalur \"merah dan hitam\", sejak awal ia ditakdirkan untuk berjalan di jalan sepi, dengan setiap langkah menari di tepi tebing.\n\nSemua orang akan menjadi bidak di papan catur, dan dia adalah satu-satunya pemain.\n\nApapun yang terjadi, dia pasti akan mencapai akhir bahagia dalam game ini!\n\nps: Sepertinya emulator ini tidak terlalu otentik ......\n\nBiasanya, pembaruan dilakukan setiap dua hari sekali atau setiap hari, kira-kira (dengan 30% anti-pencurian diaktifkan).\n\nTag isi: Sistem Perjalanan Waktu Cerita Manis Conan Undian Kartu Lotere Mudah\n\nTokoh utama: Natsu Asa, Chinatsu Asaba, Sister Bei ┃ Tokoh pendukung: Shiho, Ai, Asano Fu, Shinichi, Ran, banyak lagi\n\nLainnya: Sister Bei muah muah~ Kekasih yang lebih tua / sistem undian kartu\n\nRingkasan: Terpikat oleh Kakak Bei hingga mulut bengkak\n\nTema: Bahkan dalam kegelapan, tetaplah hatimu pada cahaya", "01_b/bkdyI"], ["[Komik Komprehensif] Rutinitas harian saya", "[Crossover Anime] Kehidupan sehari-hari saya sebagai sarjana non-Ko", "Wen Ru Quan Yong", 1, "172", "250726", 2036, 185, "Cerita utama berakhir, tapi perjalanan Xiaolian dan Shiho akan terus berlanjut. Saya akan memperbarui petualangan baru mereka di bagian ekstra~ Mungkin frekuensi pembaruan tidak akan sering, tapi bagaimanapun juga, setiap cerita akan berakhir dengan benar (membungkuk)\n\nDi celah dimensi, ada seorang Yorozuya, yang mengklaim mampu menangani komisi apa pun. Tidak ada yang tahu nama pemiliknya; klien hanya tahu bahwa stafnya adalah gadis-gadis dengan kepribadian berbeda.\n\nMenurut statistik yang tidak lengkap, di antaranya adalah siswa sekolah dasar berambut merah muda yang telah bertelur dan bisa berubah bentuk.\n\nSeorang gadis ajaib yang telah membuat kontrak dengan makhluk alien.\n\nSeorang anggota komite disiplin psikis yang menggunakan kemampuan spasial, seorang pahlawan berambut hitam yang memegang sabit raksasa bernama \"Ōyagai,\" seorang gadis sakit yang bisa meramalkan momen masa depan, dan seorang malaikat dengan enam sayap menutupi setengah wajahnya......\n\nMereka dulunya adalah klien Odd Jobs House, dan setelah memenuhi keinginan mereka, mereka meminjamkan kekuatan dan identitas mereka kepada pemilik untuk membantu lebih banyak orang.\n\nRei Nanami mengambil alih warisan kerabat jauh yang belum pernah ia temui—sebuah peninggalan dari abad lalu—sebuah selusin toko pekerjaan yang mengklaim mampu menangani komisi. Toko itu terletak di kawasan Komehana-cho 5-chome yang sangat berharga di Kota Komeka, Tokyo, dekat sebuah kafe yang sangat terpercaya dan sebuah agensi detektif yang sebelumnya tidak dikenal.\n\nTepat setelah terbang ribuan mil dari China ke Jepang, malam itu Ren Nanasheng jatuh ke dalam celah dimensi dan harus memenuhi keinginan klien di berbagai dunia dengan identitas orang lain.\n\nSiswa sekolah dasar yang bertelur mulai berkompetisi dalam studi mereka, anak-anak terpilih pergi ke dunia digital di musim semi, dan gadis-gadis lemah menjadi atlet......\n\nSetiap kali dia mengakhiri perjalanan mendebarkan ke dunia lain, Ren Qisheng merasa sangat bersyukur bisa hidup di dunia yang damai tanpa kemampuan aneh apapun.\n\nTak lama kemudian, dia menemukan seorang gadis kecil yang diduga menjadi korban perdagangan manusia pada malam hujan dan membawanya pulang.\n\nSejak saat itu, kehidupan sehari-hari Ren Qishang hilang selamanya.\n\nMeskipun dunia ini tidak memiliki sihir, makhluk alien, kekuatan super, dewa, atau kekuatan spiritual...... Namun ia memiliki APTX4869 untuk mengubah siswa SMA menjadi siswa sekolah dasar, detektif sekolah dasar yang menjadi dewa kematian berjalan setelah mengecil, penemu Mediterania dengan berbagai penemuan mutakhir, penyihir hantu pencuri yang selalu berubah di bawah bulan, True One Punch Man yang sebanding dengan Saitama-sensei, polisi yang mengemudikan mobil, dan FBI yang bisa menembak 800 mil hanya dengan satu tembakan......\n\nMata Qisheng Lian terbalik ke belakang, dan dia mengenakan masker oksigen.\n\nDia—kehidupan sehari-harinya yang indah dan damai! Kembalikan rutinitas ilmiahnya dengan cepat!\n\nTunggu, sistem menyebutkan \"Ke\" mempelajari kehidupan sehari-hari, apakah itu berarti studi Ke?!\n\nSebelum menonton, perhatikan bahwa pemeran utama perempuan adalah orang Tionghoa asli dengan cara berpikir yang sangat berbeda dari dunia anime Jepang, dan dia memiliki komentar cerdas yang sangat baik. Di tahap tengah hingga akhir, tokoh utama wanita dan Ai melakukan petualangan ke dunia berbeda, dan alur cerita romantis baru secara resmi dimulai setelah itu. Tahap awal dan tengah hanyalah persahabatan, baik siswa sekolah dasar maupun siswa SMA di bawah umur, semuanya tentang mereka.\n\nTag isi: Anime Komprehensif, Lintas dunia, Pertumbuhan, Gadis Ajaib, Conan, Ringan\n\nPerspektif Tokoh utama, Rei Nanami, interaksi, Shiho Miyano, Tokoh pendukung, detektif SMA, Shugo Chara, Digimon, Pahlawan Gadis Ajaib, Psikis\n\nRingkasan: Rutinitas harian ini sama sekali tidak ilmiah!\n\nTema: Jangan pernah menerima apa yang disebut takdir yang sudah diputuskan", "26_b/bjZZo"], ["[Fanfiksi Conan] Ketika kekuatan super yang tidak berguna melewati Mingke", "[Conan Fanfiksi] Ketika seorang pecundang berkekuatan super bertransmigrasi menjadi ratu Conan yang terkenal", "Wo Yao Ni A", 1, "172.30.63", "250719", 2614, 137, "Transmigrasi supranatural: kekasih muda yang manja atas V dengan pantat ratu yang glamor\n\nPenyerang wanita asli, konten novel mengandung unsur konspirasi.\n\nDistillery Maniac, apa!? Dan itu CIA!\n\nAnggota non-Merah, baik sisi hitam maupun putih, terlibat, yang berdedikasi untuk menghilangkan penyulingan ini.\n\nKenapa Kakak Bei dianggap uke? Kalau kamu tanya, itu karena dia punya berbagai seni kuku. penyesalan setelah menyia-nyiakan pasangan Suster Bei agak terlambat, di bab 58.\n\nNgomong-ngomong, saran ramah: mulai dari Bab 3, pengalamannya bahkan lebih baik. Bab 1 dan 2 adalah kisah kehidupan masa lalu Tokoh Utama.\n\nSaya tidak akan meninggalkan ceritanya, tidak akan menghilang tanpa alasan. Jika Anda ingin mengikutinya, silakan ikuti\n\nBerikut tiga catatan:\n\n1. Tokoh utama memberontak di tahap awal dan akan menyerang FBI; di tahap pertengahan hingga akhir, mereka akan bekerja sama dan tidak dapat menerima serangan langsung terhadap Shu Akai (dengan sedikit alur cerita), jadi lakukan dengan hati-hati.\n\n2. Kipas yang bersih, hati-hati. Mengesampingkan semua hal lain, meme Martini sudah resmi dikonfirmasi, dan penulis tidak berniat mengubahnya.\n\n3. Penulis asli harus berhati-hati; banyak latar asli dan adaptasi serius.\n\nJika Anda keberatan dengan hal di atas, harap berhati-hati. Penulis hanya sedang melakukan langkah demi cinta, takut akan perundungan siber. Ini pertama kalinya saya menulis, mohon dipahami, saya akan menjadi semakin terampil—\n\nTag isi: Transendensi Waktu dan Ruang, Kelahiran Kembali, Conan, Identitas Alternatif, Figur Kertas\n\nTokoh utama: Losia, Vermouth\n\nRingkasan: Kisah anak Sister Beckham yang tumbuh dari kekasih muda yang manja menjadi anjing serigala\n\nTema: Ai Beijie, Ai Beijie, Ai Beijie, atau Ai Beijie", "19_b/bjZSH"], ["[Komik Komprehensif] Kaisar Guanghai Ke Xueli", "[Crossover Anime] Kaisar Guanghai dalam studi Ke", "Chi You Tiao De Zi Er Gao", 0, "172.78", "250513", 1827, 438, "Iblis Pertukaran mengatakan bahwa esensi dunia adalah pertukaran nilai.\n\nKwanghee membuat kesepakatan dengan iblis swap.\n\nDia memiliki keinginan yang hanya bisa dipenuhi oleh iblis.\n\n\"Apa yang kamu butuhkan dariku?\" Dia bertanya.\n\nSwap Demons: [Lindungi gadis-gadis yang terbiasa menyoroti Tokoh utama dan belum menjalani hidup mereka sendiri. 〗\n\n\"Deal.\"\n\nEkspresi Gwang-hee tenang, sama sekali tidak peduli dengan apa pun, mendedikasikan hatinya yang lembut dan penuh gairah untuknya.\n\n〖………… 〗\n\n〖Aku sudah bilang untuk melindungi mereka, bukan membengkokkan mereka aaaah!! 〗\n\n——\n\nOrientasi seksual Tokoh utama sudah ditentukan, pasangan resmi tidak dipisahkan, tetapi akan ada berbagai gadis yang terikat dan berpasangan satu sisi.\n\nCuka putih Kanto, cuka hitam Kansai, cuka beras Ekoda, cuka tua Haidomachi, cuka tua Departemen Kepolisian Metropolitan, cuka sake kantor...... Berbagai toples cemburu terjatuh satu per satu.\n\nTag isi: Tokoh wanita yang kuat, manga shonen, novel yang menghangatkan hati, Conan, drama serius\n\nPerspektif Tokoh utama, interaksi Kwanghee, pendukung Tokh, wanita Kwanghee (kabut)\n\nLainnya: Kamu juga hebat hari ini! Teruskan!\n\nRingkasan: Tetap dekat dengannya, lindungi dia, saksikan dia.\n\nTema: Lindungi dirimu, hormati dan cintai dirimu sendiri, mandiri dan kuat, jalani hidupmu sendiri.", "13_b/bjYYm"], ["[Fanfiksi Conan] Niai enak sekali", "[Conan Fanfiksi] Niai benar-benar lezat", "Bo Luo Wei Xue Gao", 1, "172.2.64", "241014", 837, 197, "Ketika Allen mengambil kekuatan Titan, Arnie Leonard hanya ingin hidup seperti orang biasa di kehidupan berikutnya, agar hidupnya bermakna.\n\nSetelah tiba di dunia Conan, Arnie pikir dia setidaknya telah memenuhi setengah keinginannya, tapi sebenarnya, tetap di sisi seorang siswa SD Shinigami mentakdirkan hidupnya jauh dari damai.\n\nNamun, Arnie merasa orang yang benar-benar ingin ia lindungi—gadis imut dengan pengalaman serupa—dingin di luar tapi hangat di dalam.\n\n(Cerita ini adalah hasil dari imajinasi liar penulis, terutama ditulis untuk membawa kebahagiaan bagi dua karakter favorit, Arnie dan Ai. Jika kamu merasa Sinopsis terlalu tidak berguna, aku benar-benar minta maaf>…<)\n\nTag isi: Anime Komprehensif, Perjalanan Waktu, Cerita Manis, Misteri Suspense, Drama Serius\n\nPerspektif Tokoh Utama: Ani Leonard (Ani Reinhardt) Interaksi: Ai Haibara (Shiho Miyano), Tokoh Pendukung, Conan Edogawa (Shinichi Kudo), Lambermouth Mouri, Detektif Conan dari Tim Detektif Junior, dan kelompok\n\nLainnya: Attack on Titan, Detective Conan, Yuri, Doujinshi, GL\n\nRingkasan: Ini adalah kisah Ani dan Ai Haibara (fanfiksi)", "14_b/bjV29"], ["[Conan] Temui dirimu kemarin", "[Conan] Bertemu denganmu kemarin", "Guan Zhu De Mao", 0, "172.94", "230718", 1535, 40, "Bagi kerabat dan teman-teman saya yang namanya sama sekali tidak saya ingat, saya merasa seperti telah bermigrasi ke dunia studi Ko.\n\nSehari setelah pacarnya menariknya keluar dari kantor polisi karena amnesia, Akihi Haruhara akhirnya teringat sesuatu, seperti membaca manga yang sangat cocok dengan dunia saat ini.\n\nOrang yang mengaku sebagai pacarnya dan menyelamatkannya dari kantor polisi bernama Chris. Wenyard.\n\nSekali lagi, ke keluarga dan teman yang namanya bahkan saya lupa—saya transmigrasi, ke dunia studi Ko, dan pacar saya adalah Vermouth.\n\nSerangkaian pukulan membuat Akihi Haruhara merasa acuh tak acuh, terutama saat dia menyadari pintu yang terletak diagonal di seberangnya adalah kediaman Kudo. Beijie, apa yang kamu lakukan? Beijie, kamu benar-benar sengaja membeli rumah ini!\n\nHari-hari yang tenang itu tidak bertahan lama. Shinichi Kudo berubah menjadi Conan, siswa SD Shinigami datang, Departemen Kepolisian Metropolitan menyambut detektif baru, dan Poirot Café menyambut koki baru.\n\nDi dunia Ke Learning, Haruhara Akihi, yang melebih-lebihkan dirinya sebagai guru fisika, tiba-tiba menemukan bahwa karakter favoritnya masih hidup, dan seharusnya dia sudah meninggal empat tahun lalu. Bahkan jika dia tidak meninggal, seharusnya dia tidak muncul di sini, dengan status dan nama seperti itu.\n\nSeorang pria berseragam polisi, berambut hitam dan bermata biru yang mengangkat sudut luar matanya, membantu melindunginya dari TKP brutal di depannya.\n\nDetektif baru dari Kepolisian Metropolitan, ia mengatakan namanya Haruhara Kagemitsu.\n\n*\n\nHubungan antara Akihi Haruhara dan Chris sangat dekat namun juga agak dangkal.\n\nMereka bisa berpelukan untuk menghangatkan diri dan beristirahat, tapi keduanya tahu jauh di lubuk hati bahwa masing-masing punya sesuatu yang lebih penting bagi mereka.\n\n＊\n\nChunyuan Qiuyi yang berusia lima belas tahun berjanji dengan percaya diri:\n\nAku akan membuat akhir yang bahagia! Tidak ada yang melewatkan akhir yang bahagia!\n\nPanduan membaca:\n\n1. CP adalah Sister Bei, tetapi hubungan awal mereka rumit, dan mereka mungkin tidak akan berakhir bersama. (Di awal, Bei Jie akan punya partner bartender lain dan juga mencampur minuman dengan orang lain. Itu yang saya pikirkan tentang Bei Jie—kalau kamu tidak suka, jangan masuk.) ) Selain Sister Bei, tidak ada alur cerita romantis.\n\n2. Autumn dan Jingguang bukan pasangan, melainkan lebih berorientasi keluarga! Tim akademi kepolisian memberikan bantuan penuh (jika Qiu mengatakan satu orang tidak hilang, maka tidak ada satu pun yang terlewat), yang lain tidak selalu diabaikan.\n\n3. Akan ada banyak kilas balik. Bagaimanapun, amnesia musim gugur akan mengingat banyak adegan yang ia ingat.\n\n4. Ada cinta, tapi tidak terlalu banyak; mereka yang hanya ingin menonton romansa mungkin akan kecewa\n\nTag isi: Shonen Manga Conan\n\nKata kunci: Tokoh utama: Haruhara Akihi ┃ Tokoh pendukung: Morofushi Kagemitsu, Vermouth, Grup Akademi Polisi ┃ Lainnya:\n\nRingkasan: Tidak ada satu pun yang hilang—itu akhir yang bahagia.\n\nTema: Selamatkan dirimu dulu sebelum bisa menyelamatkan orang lain", "b/bjPB3"], ["[Fanfiksi Conan] Petualangan Organisasi Hitam", "[Conan Fanfiksi] Petualangan Organisasi Hitam", "Ai Lei Li Chu Zou", 0, "172", "230424", 2047, 140, "Kekasih yang lebih muda: atasan bayi yang lucu dan suka menangis x Sister Bei yang dingin, mulia, dan misterius\n\nSetelah tabrakan dari belakang, Kitagawa Asano mengalami cedera kepala dan, dalam keadaan linglung, ditipu oleh Vermouth untuk masuk ke Black Organization, menjadi penjahat legendaris yang dikenal dengan segala macam kejahatan.\n\nMeskipun dia masih belum tahu apa sebenarnya yang dilakukan organisasi ini.\n\nHanya istrinya yang memancingnya, jadi apa lagi yang bisa dia lakukan? Dia hanya menjalani pekerjaannya.\n\nMenjadi orang jahat adalah tentang mengikuti kata hati dan melakukan apa pun yang kamu mau.\n\nKitagawa Asano tidak tahan mendengar orang lain mengatakan dia adalah anggur palsu yang dicampur air; dia adalah penjahat sejati.\n\nTapi meskipun organisasi itu membuat dia atau istrinya tidak nyaman, mereka tetap harus mencari cara untuk menghilangkannya~\n\nKitagawa Asano: Ini sake asli, tapi istri saya yang terbesar (Biye).\n\nNamun setelah beberapa kecelakaan dan hilang untuk sementara waktu, istrinya mengira dia sudah meninggal dan sangat marah. Apa yang harus dia lakukan?\n\nKitagawa Asano, yang sudah mengeluarkan penawar untuk APTX4869 tapi tidak berhasil dan diusir dari kamar istrinya lagi, bertanya sambil berbicara.", "b/bjOyG"], ["[Fanfiksi Conan] berjalan berkeliling dan melihat sekeliling", "[Conan fanfiksi] Melihat sekeliling dan melihat sekeliling", "Feng Jiu", 1, "172", "230410", 2389, 47, "Aku masih ingat saat bunga sakura sedang mekar penuh, tapi aku tidak tahu bagaimana mengungkapkan cintaku padamu", "b/bjOjT"], ["Bagaimana bisa ada dunia Conan yang begitu berbahaya?", "Di mana dunia Conan seberbahaya ini?", "Si Ji You Xiang", 0, "172", "200901", 3695, 312, "Dunia menghadapi krisis lain, dan untuk menyelamatkan dunia, gadis itu memutuskan untuk menjadi idola. Cepatlah, idol, tendang home run dengan kakimu dan hancurkan bintang hitam yang akan menghancurkan Bumi di masa depan!\n\nLalu kumpulkan fragmen bintang dan jadilah politisi! Bisakah anak laki-laki dan perempuan yang dulu pekerja keras memecahkan kasus pembunuhan dengan sukacita dan tawa di tengah krisis suap?\n\nKonten di atas tidak terkait dengan teks utama.", "h0J"], ["(fanfiksi Conan) Conan: Kakak Maori", "(Fanfiksi Conan) Kakak perempuan Mori dari Conan", "Sha Li Ya", 0, "172", "200220", 17871, 1239, "\"Kamu sudah bangun?\"\n\n\"Siapa kamu?\"\n\n\"Yui, Yui Mouri!\"\n\n\"Kenapa?\"\n\n\"Hmm?\"\n\n\"Kenapa kamu melakukan ini, begitu saja selalu berusaha melindungiku? Dia bahkan mempertaruhkan nyawanya untuk melindungiku. Sejak awal, dia selalu melindungi dirinya sendiri. ”\n\n\"Aku suka kamu.\"\n\n\"Hmm?\"\n\n\"Karena aku suka kamu lebih dari siapa pun, semua orang lebih suka kamu. Karena aku jatuh cinta padamu sampai aku tidak peduli dengan hidupku sendiri. ”\n\nAi Haibara, aku suka kamu; Shiho Miyano, aku cinta kamu.\n\nPS1: Karya asli milik Paman 73, tapi fantasi itu milik saya!\n\nPS2: Meskipun cerita ini diberi label yuri (cerita yuri), kedua tokoh utama tidak dilahirkan untuk menjadi yuri, jadi alur romantis pasti akan berjalan perlahan.\n\nPS3: Cerita ini mengikuti alur utama, meskipun kadang-kadang ada titik plot yang kurang penting. Kebanyakan versi manga dan film, dilengkapi dengan versi live-action dan anime! Karena garis waktu Conan sangat aneh hingga membuatmu ingin meludahi darah, Sasha mengoordinasikan banyak alur cerita, fokus pada garis waktu dalam cerita!\n\nPS4: Jika semua hal di atas sudah cukup, maka ikuti Sasha ke dunia Conan yang diciptakan oleh Sasha dan saksikan Ai-chan perlahan mendekati kebahagiaan!\n\nPS5: Yang paling penting, Shinran adalah raja, Kolan adalah abadi, tapi Sara paling mencintai AI—sama sekali tidak ada yang membenci mereka! Siapa pun yang mematahkan kutukan ini akan membuatmu membeli mie instan seumur hidup tanpa bungkus bumbu~~~\n\nShasha baru-baru ini memulai akun Weibo bernama Jinjiang Sariya. Semua, silakan cek\n\nKata kunci: Tokoh utama: Yui Mouri, Ai Haibara ┃ Tokoh pendukung: Conan World Members ┃ Lainnya:", "hzgY"], ["[Conan] Permainan Perburuan", "[Conan] Permainan Kejar-kejaran", "Ling Xing San Luo", 0, "172", "170104", 3306, 88, "Jari-jarinya yang cerah melayang di udara, seolah mencoba meraih sesuatu, berjuang sejenak tapi tidak bisa maju sama sekali.\n\nDalam kegelapan, kesepian dan ketakutan mengalir dengan ganas. Dalam keadaan linglung, dia mendengar teriakan berat tersembunyi di dadanya: \"Gin.\" ”\n\nApapun yang akan datang, hitam atau putih, malam ini adalah satu-satunya pilihan...... Sebelum kenangan perlahan layu, aku ingin mempercayakan tubuh ini untuk berada di sisimu.\n\nAku mengejar sosokmu, tapi kau memburu hatiku.\n\nTag isi: Manga Shonen, Semua lapisan masyarakat, perang cinta, lagu cinta pinggiran\n\nKata kunci: Tokoh utama: Shinichi Kudo/Conan, Gin ┃ Tokoh pendukung: Ran Mouri, Vodka, Vermouth, Shuichi Akai, ┃ Lainnya:", "4914"]];
+
+const INK = "#1f3b3a";
+const PAPER = "#fbfefd";
+const TEAL = "#0f9d94";
+const TEAL_D = "#0b6f6a";
+const CORAL = "#ff7a6b";
+const CORAL_D = "#e2554a";
+const FONT = "'Hiragino Sans', 'Noto Sans JP', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', sans-serif";
+const DISPLAY = "'Arial Black', 'Hiragino Sans', 'Noto Sans JP', system-ui, sans-serif";
+const SITE = "https://www.52shuku.net/gl/";
+const BATCH = 30;
+const UNUSED: CSSProperties | null = null;
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+const STATUS = ["Tamat", "Tamat + cerita sampingan", "Cerita sampingan", "Masih berlanjut", "Tidak diketahui"];
+
+const PALETTE: { bg: string; fg: string; spine: string; accent: string }[] = [
+  { bg: "#0b6f6a", fg: "#ffffff", spine: "#074f4b", accent: "#ffd2ca" },
+  { bg: "#0f9d94", fg: "#ffffff", spine: "#0b6f6a", accent: "#ffe9e4" },
+  { bg: "#5cc8bf", fg: "#0a3f3c", spine: "#3aa79f", accent: "#ffffff" },
+  { bg: "#e2554a", fg: "#ffffff", spine: "#b33d34", accent: "#d9f5f1" },
+  { bg: "#ff7a6b", fg: "#ffffff", spine: "#e2554a", accent: "#ffffff" },
+  { bg: "#ffa99d", fg: "#6e241d", spine: "#f08a7d", accent: "#ffffff" },
+  { bg: "#14857e", fg: "#ffffff", spine: "#0b5f5a", accent: "#ffd2ca" },
+  { bg: "#f26a5c", fg: "#ffffff", spine: "#cf4f43", accent: "#d9f5f1" },
+  { bg: "#0d7d77", fg: "#ffffff", spine: "#085550", accent: "#ffe9e4" },
+];
+
+type Book = {
+  n: number; ti: string; tz: string; a: string; st: string; tags: number[]; tagNames: string[];
+  date: string; dateShort: string; likes: number; pages: string; syn: string; url: string; g: number; c: number;
+  hay: string;
+};
+
+function hash(s: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+
+function fmtDate(d: string): string {
+  const y = "20" + d.slice(0, 2), m = parseInt(d.slice(2, 4), 10), day = parseInt(d.slice(4, 6), 10);
+  return day + " " + (MONTHS[m - 1] || "") + " " + y;
+}
+
+function fmtNum(n: number): string {
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+}
+
+const BOOKS: Book[] = ROWS.map((r, i) => {
+  const tags = r[4] ? r[4].split(".").map((x) => parseInt(x, 10)) : [];
+  const tagNames = tags.map((t) => TAGS[t] || "");
+  const g = r[4] === "" ? GENRES.length : 0;
+  const tz = r[1] === 0 ? r[0] : r[1];
+  const h = hash(tz + r[2]);
+  const base = g * 2 + (h % 2);
+  const c = h % 7 === 0 ? (g * 2 + 1 + ((h >> 3) % 2)) % PALETTE.length : base % PALETTE.length;
+  return {
+    n: i + 1, ti: r[0], tz, a: r[2], st: STATUS[r[3]] || STATUS[4], tags, tagNames,
+    date: fmtDate(r[5]), dateShort: fmtDate(r[5]).replace(/^\d+ /, ""), likes: r[6],
+    pages: typeof r[7] === "number" && r[7] > 0 ? fmtNum(r[7]) : "?",
+    syn: r[8], url: SITE + r[9] + ".html", g: 0, c,
+    hay: (r[0] + " " + tz + " " + r[2] + " " + tagNames.join(" ")).toLowerCase(),
+  };
+});
+// genre index is carried in a parallel array to keep rows compact
+const GS: number[] = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3];
+BOOKS.forEach((b, i) => { b.g = GS[i]; b.c = (GS[i] * 2 + (hash(b.tz + b.a) % 2) + (hash(b.tz) % 9 === 0 ? 1 : 0)) % PALETTE.length; });
+
+function coverFont(t: string): number {
+  const n = t.length;
+  if (n <= 14) return 17;
+  if (n <= 26) return 15;
+  if (n <= 42) return 13;
+  if (n <= 64) return 11.5;
+  return 10.5;
+}
+
+function Cover({ b, big }: { b: Book; big?: boolean }) {
+  const p = PALETTE[b.c];
+  return (
+    <div className={"bk-cover" + (big ? " big" : "")} style={{ background: p.bg, color: p.fg }}>
+      <div className="bk-spine" style={{ background: p.spine }} />
+      <div className="bk-shine" />
+      <div className="bk-ct" style={{ fontSize: big ? coverFont(b.ti) + 5 : coverFont(b.ti) }}>{b.ti}</div>
+      <div className="bk-ca" style={{ borderTopColor: p.accent }}>{b.a}</div>
+      <div className="bk-cg" style={{ background: p.accent, color: p.spine }}>{GENRES[b.g]}</div>
+    </div>
+  );
+}
+
+function ShelfNav() {
+  const [open, setOpen] = useState(false);
+  const cur = NAV.find((x) => x.current);
+  return (
+    <div className="bk-nav">
+      <button type="button" className="bk-navbtn" onClick={() => setOpen(!open)} aria-expanded={open}>
+        <span>📚 {cur ? cur.title : "Rak"} · pindah rak</span><span>{open ? "▲" : "▼"}</span>
+      </button>
+      {open ? (
+        <div className="bk-navlist">
+          {NAV.map((x) => x.current
+            ? <span key={x.key} className="bk-navitem cur">{x.title}<small>{x.sub}</small></span>
+            : x.url
+              ? <a key={x.key} className="bk-navitem" href={withBase(x.url)}>{x.title}<small>{x.sub}</small></a>
+              : <span key={x.key} className="bk-navitem">{x.title}<small>{x.sub}</small></span>)}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function Detail({ b, onClose, dref }: { b: Book; onClose: () => void; dref: (el: HTMLDivElement | null) => void }) {
+  useEffect(() => {
+    const f = (e: globalThis.KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", f);
+    return () => window.removeEventListener("keydown", f);
+  }, [onClose]);
+  return (
+    <div ref={dref} className="bk-detail" role="region" aria-label={"Detail novel " + b.ti}>
+      <div className="bk-dhead">
+        <span className="bk-dlbl">Detail novel</span>
+        <button type="button" className="bk-close" onClick={onClose} aria-label="Tutup detail">✕ Tutup</button>
+      </div>
+      <div className="bk-dtop">
+        <div className="bk-dcover"><Cover b={b} big /></div>
+        <div className="bk-dinfo">
+          <div className="bk-dti">{b.ti}</div>
+          <div className="bk-dtz">{b.tz}</div>
+          <div className="bk-dmeta"><b>Penulis:</b> {b.a}</div>
+          <div className="bk-dmeta"><b>Status:</b> {b.st}</div>
+          <div className="bk-dmeta"><b>Genre:</b> {GENRES[b.g] || "Lainnya"}</div>
+          <div className="bk-dmeta"><b>Tanggal:</b> {b.date}</div>
+          <div className="bk-dmeta"><b>Jumlah halaman:</b> {b.pages === "?" ? "tidak diketahui" : b.pages + " halaman"}</div>
+          <div className="bk-dmeta"><b>Suka:</b> ♥ {fmtNum(b.likes)}</div>
+        </div>
+      </div>
+      {b.syn ? <div className="bk-syn"><div className="bk-lbl">Sinopsis</div>{b.syn.split("\n").map((p, i) => p.trim() ? <p key={i} className="bk-synp">{p}</p> : null)}</div> : null}
+      {b.tagNames.length ? (
+        <div className="bk-dtags"><div className="bk-lbl">Tag</div>{b.tagNames.map((t, i) => <a key={i} className="bk-tag" href={withBase("/52shuku/52shuku-tag-" + String(b.tags[i]).padStart(3, "0") + "/")}>{t}</a>)}</div>
+      ) : null}
+      <a className="bk-open" href={b.url} target="_blank" rel="noopener noreferrer">Buka di 52shuku ↗</a>
+      <button type="button" className="bk-close bk-close2" onClick={onClose} aria-label="Tutup detail">✕ Tutup</button>
+    </div>
+  );
+}
+
+function BookTile({ b, onOpen, active }: { b: Book; onOpen: (b: Book) => void; active?: boolean }) {
+  return (
+    <button type="button" className={"bk-tile" + (active ? " on" : "")} onClick={() => onOpen(b)} aria-expanded={!!active} aria-label={(active ? "Tutup detail " : "Lihat detail ") + b.ti}>
+      <Cover b={b} />
+      <div className="bk-ti">{b.ti}</div>
+      {b.tz !== b.ti ? <div className="bk-tz">{b.tz}</div> : null}
+      <div className="bk-foot"><span>{b.pages} halaman</span><span className="bk-like">♥ {fmtNum(b.likes)}</span></div>
+    </button>
+  );
+}
+
+function Catalog() {
+  const [q, setQ] = useState("");
+  const [tag, setTag] = useState(-1);
+  const [genre, setGenre] = useState(-1);
+  const [shown, setShown] = useState(BATCH);
+  const [selN, setSelN] = useState<number | null>(null);
+  const sentinel = useRef<HTMLDivElement | null>(null);
+  const shelfRef = useRef<HTMLDivElement | null>(null);
+  const detailRef = useRef<HTMLDivElement | null>(null);
+  const [cols, setCols] = useState(3);
+
+  const tagOpts = useMemo(() => {
+    const cnt = new Map<number, number>();
+    BOOKS.forEach((b) => b.tags.forEach((t) => cnt.set(t, (cnt.get(t) || 0) + 1)));
+    return [...cnt.entries()].sort((a, b) => b[1] - a[1]);
+  }, []);
+
+  const list = useMemo(() => {
+    const words = q.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    return BOOKS.filter((b) =>
+      (tag < 0 || b.tags.includes(tag)) &&
+      (genre < 0 || b.g === genre) &&
+      words.every((w) => b.hay.includes(w)));
+  }, [q, tag, genre]);
+
+  useEffect(() => { setShown(BATCH); setSelN(null); }, [q, tag, genre]);
+
+  // column count of the shelf grid, so the detail card can be placed after the tapped book's row
+  useEffect(() => {
+    const measure = () => {
+      const el = shelfRef.current;
+      if (!el) return;
+      try {
+        const t = getComputedStyle(el).gridTemplateColumns || "";
+        const n = t.split(" ").filter((x) => x && x !== "none").length;
+        if (n > 0) setCols(n);
+      } catch { /* keep previous */ }
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    let ro: ResizeObserver | null = null;
+    try {
+      if (typeof ResizeObserver !== "undefined" && shelfRef.current) { ro = new ResizeObserver(measure); ro.observe(shelfRef.current); }
+    } catch { ro = null; }
+    return () => { window.removeEventListener("resize", measure); if (ro) ro.disconnect(); };
+  }, [list.length > 0]);
+
+  useEffect(() => {
+    if (selN == null) return;
+    const el = detailRef.current;
+    if (!el) return;
+    try { if (typeof el.scrollIntoView === "function") el.scrollIntoView({ block: "nearest" }); } catch { /* ignore */ }
+  }, [selN]);
+
+  const toggle = (b: Book) => setSelN((cur) => (cur === b.n ? null : b.n));
+
+  useEffect(() => {
+    const el = sentinel.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      const f = () => { if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 900) setShown((s) => s + BATCH); };
+      window.addEventListener("scroll", f);
+      return () => window.removeEventListener("scroll", f);
+    }
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) setShown((s) => s + BATCH); }, { rootMargin: "800px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [list]);
+
+  const vis = list.slice(0, shown);
+  const filtered = q.trim() !== "" || tag >= 0 || genre >= 0;
+  return (
+    <>
+      <div className="bk-tools">
+        <input className="bk-search" type="search" value={q} placeholder="Cari judul, penulis, atau tag…" aria-label="Cari novel"
+          onChange={(e: ChangeEvent<HTMLInputElement>) => setQ(e.target.value)} />
+        <div className="bk-filters">
+          <select className="bk-select" value={String(tag)} aria-label="Filter tag" onChange={(e: ChangeEvent<HTMLSelectElement>) => setTag(parseInt(e.target.value, 10))}>
+            <option value="-1">Semua tag</option>
+            {tagOpts.map(([t, c]) => <option key={t} value={String(t)}>{TAGS[t]} ({c})</option>)}
+          </select>
+          <select className="bk-select" value={String(genre)} aria-label="Filter genre sampul" onChange={(e: ChangeEvent<HTMLSelectElement>) => setGenre(parseInt(e.target.value, 10))}>
+            <option value="-1">Semua genre</option>
+            {GENRES.map((gname, i) => <option key={i} value={String(i)}>{gname}</option>)}
+          </select>
+          {filtered ? <button type="button" className="bk-reset" onClick={() => { setQ(""); setTag(-1); setGenre(-1); }}>Atur ulang</button> : null}
+        </div>
+        <div className="bk-count">{filtered ? fmtNum(list.length) + " novel cocok dari " + fmtNum(BOOKS.length) + " di rak ini" : fmtNum(BOOKS.length) + " novel di rak ini · urut dari yang terbaru"} · menampilkan {fmtNum(Math.min(shown, list.length))}</div>
+      </div>
+      {vis.length ? (
+        <div ref={shelfRef} className="bk-shelf">
+          {vis.map((b, i) => {
+            const endRow = (i + 1) % cols === 0 || i === vis.length - 1;
+            const rowStart = i - (i % cols);
+            const chosen = endRow ? vis.slice(rowStart, i + 1).find((x) => x.n === selN) : undefined;
+            return [
+              <BookTile key={"t" + b.n} b={b} onOpen={toggle} active={b.n === selN} />,
+              chosen ? <Detail key={"d" + chosen.n} b={chosen} onClose={() => setSelN(null)} dref={(el: HTMLDivElement | null) => { detailRef.current = el; }} /> : null,
+            ];
+          })}
+        </div>
+      ) : <div className="bk-none">Tidak ada novel yang cocok di rak ini. Coba kata lain, atau cari di rak lain lewat menu rak.</div>}
+      {shown < list.length ? (
+        <div className="bk-morewrap">
+          <button type="button" className="bk-more" onClick={() => setShown((x) => x + BATCH)}>Muat lebih banyak ↓</button>
+        </div>
+      ) : null}
+      <div ref={sentinel} className="bk-sentinel">{shown < list.length ? "Menampilkan " + fmtNum(Math.min(shown, list.length)) + " dari " + fmtNum(list.length) + " novel" : list.length ? "Akhir rak ini · " + fmtNum(list.length) + " novel" : ""}</div>
+    </>
+  );
+}
+
+function Home() {
+  if (!INFO) return null;
+  const shelves = NAV.filter((x) => x.key !== "home");
+  return (
+    <>
+      <div className="bk-stats">
+        <div className="bk-stat"><b>{fmtNum(INFO.total)}</b><small>novel GL</small></div>
+        <div className="bk-stat"><b>{INFO.shelves}</b><small>rak katalog</small></div>
+        <div className="bk-stat"><b>{fmtNum(INFO.counted)}</b><small>dengan jumlah halaman</small></div>
+      </div>
+      <div className="bk-range">Rentang tanggal: {INFO.range} · diurutkan dari yang terbaru</div>
+      <div className="bk-sect"><span>Tag terpopuler</span><i /></div>
+      <div className="bk-toptags">{INFO.top.map(([t, c], i) => <span key={i} className={"bk-tag" + (i % 2 ? " coral" : "")}>{t} · {fmtNum(c)}</span>)}</div>
+      <div className="bk-sect"><span>Rak katalog</span><i /></div>
+      <div className="bk-toc">
+        {shelves.map((x, i) => x.url
+          ? <a key={x.key} href={withBase(x.url)}><span className="bk-tocn" style={{ background: i % 2 ? CORAL : TEAL }}>{x.title}</span><small>{x.sub}</small></a>
+          : <span key={x.key}><span className="bk-tocn" style={{ background: i % 2 ? CORAL : TEAL }}>{x.title}</span><small>{x.sub}</small></span>)}
+      </div>
+      <div className="bk-help">
+        <b>Cara pakai:</b> buka salah satu rak, lalu gulir ke bawah. Buku berikutnya muncul sendiri. Ketuk sebuah buku untuk melihat sinopsis, tag, dan tombol <i>Buka di 52shuku ↗</i>. Kotak pencarian dan filter tag berlaku untuk rak yang sedang dibuka.
+      </div>
+    </>
+  );
+}
+
+const CSS = [
+  ".bk-root{font-family:" + FONT + ";color:" + INK + ";background-color:" + PAPER + ";background-image:radial-gradient(rgba(15,157,148,0.13) 1.4px, transparent 1.6px),radial-gradient(rgba(255,122,107,0.12) 1.2px, transparent 1.5px);background-size:18px 18px,18px 18px;background-position:0 0,9px 9px;padding:10px 8px 18px;border-radius:22px;display:flex;flex-direction:column;gap:12px}",
+  ".bk-banner{position:relative;border-radius:26px;background:linear-gradient(135deg,#e3f8f5 0%,#ffffff 55%,#ffe9e4 100%);border:2px solid #bfe9e4;box-shadow:0 8px 22px rgba(15,157,148,0.14);padding:18px 18px 16px;overflow:hidden}",
+  ".bk-banner:before{content:'';position:absolute;right:-40px;top:-50px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(255,122,107,0.28) 0 38%,transparent 39%),radial-gradient(rgba(255,122,107,0.55) 2px,transparent 2.5px);background-size:100% 100%,10px 10px;pointer-events:none}",
+  ".bk-banner:after{content:'';position:absolute;left:-30px;bottom:-60px;width:150px;height:150px;border-radius:50%;border:3px dashed rgba(15,157,148,0.35);pointer-events:none}",
+  ".bk-kicker{position:relative;display:inline-block;background:" + CORAL + ";color:#ffffff;font-weight:800;font-size:11px;letter-spacing:1.6px;padding:4px 12px;border-radius:999px;box-shadow:0 2px 6px rgba(226,85,74,0.3)}",
+  ".bk-title{position:relative;font-family:" + DISPLAY + ";font-weight:900;font-size:30px;line-height:1.1;margin-top:10px;color:" + TEAL_D + ";letter-spacing:0.2px;overflow-wrap:anywhere}",
+  ".bk-sub{position:relative;font-size:13px;font-weight:700;margin-top:6px;color:#3b5452}",
+  ".bk-nav{border:2px solid #bfe9e4;border-radius:18px;background:#ffffff;box-shadow:0 4px 12px rgba(15,157,148,0.10)}",
+  ".bk-navbtn{width:100%;display:flex;justify-content:space-between;gap:8px;align-items:center;cursor:pointer;border:none;background:transparent;padding:10px 14px;font-size:13.5px;font-weight:800;color:" + TEAL_D + ";text-align:left;font-family:inherit}",
+  ".bk-navlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;padding:0 10px 10px}",
+  ".bk-navitem{display:flex;flex-direction:column;gap:1px;padding:7px 10px;border:1.5px solid #cfeeea;border-radius:12px;text-decoration:none;color:" + INK + ";font-size:12.5px;font-weight:800;background:#f6fdfc}",
+  ".bk-navitem small{font-weight:600;font-size:11px;color:#5b7371}",
+  ".bk-navitem.cur{background:" + TEAL + ";color:#ffffff;border-color:" + TEAL + "}",
+  ".bk-navitem.cur small{color:#e6fffc}",
+  ".bk-tools{display:flex;flex-direction:column;gap:8px;border:2px solid #bfe9e4;border-radius:18px;background:#ffffff;padding:10px;box-shadow:0 4px 12px rgba(15,157,148,0.10)}",
+  ".bk-search{width:100%;box-sizing:border-box;border:2px solid " + TEAL + ";border-radius:12px;padding:10px 12px;font-size:15px;font-family:inherit;color:" + INK + ";background:#f6fdfc;outline:none}",
+  ".bk-filters{display:flex;gap:8px;flex-wrap:wrap}",
+  ".bk-select{flex:1 1 140px;min-width:0;border:2px solid #ffd2ca;border-radius:12px;padding:8px 10px;font-size:13.5px;font-weight:700;font-family:inherit;color:" + INK + ";background:#fff8f6}",
+  ".bk-reset{cursor:pointer;border:2px solid " + CORAL + ";border-radius:12px;padding:8px 12px;font-size:13px;font-weight:800;font-family:inherit;color:" + CORAL_D + ";background:#ffffff}",
+  ".bk-count{font-size:12px;font-weight:700;color:#5b7371}",
+  ".bk-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:18px 10px;padding:16px 10px 14px;border:2px dotted " + TEAL + ";border-radius:18px;background:linear-gradient(180deg,#eaf8f6 0%,#ffffff 100%);align-items:start}",
+  ".bk-tile{position:relative;display:flex;flex-direction:column;gap:3px;border:none;background:transparent;padding:0 0 8px;text-align:left;cursor:pointer;font-family:inherit;color:" + INK + ";min-width:0;border-bottom:7px solid #c9a27a;border-radius:0 0 3px 3px;box-shadow:0 6px 0 -3px rgba(120,80,40,0.18)}",
+  ".bk-cover{position:relative;width:100%;aspect-ratio:2/3;border-radius:5px 11px 11px 5px;overflow:hidden;box-shadow:3px 4px 9px rgba(15,60,58,0.28),inset 0 0 0 1px rgba(255,255,255,0.18);display:flex;flex-direction:column;justify-content:center;padding:22px 8px 26px 16px;box-sizing:border-box}",
+  ".bk-cover.big{padding:26px 10px 30px 18px}",
+  ".bk-spine{position:absolute;left:0;top:0;bottom:0;width:9px;box-shadow:inset -2px 0 0 rgba(255,255,255,0.22),inset 2px 0 0 rgba(0,0,0,0.12)}",
+  ".bk-shine{position:absolute;right:-30%;top:-20%;width:70%;height:60%;border-radius:50%;background:rgba(255,255,255,0.10);pointer-events:none}",
+  ".bk-ct{position:relative;font-family:" + DISPLAY + ";font-weight:900;line-height:1.18;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 1px rgba(0,0,0,0.12)}",
+  ".bk-ca{position:absolute;left:16px;right:8px;bottom:7px;font-size:10px;font-weight:700;opacity:0.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-top:1.5px solid;padding-top:3px}",
+  ".bk-cg{position:absolute;right:6px;top:6px;font-size:9px;font-weight:800;border-radius:999px;padding:1px 6px;max-width:80%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+  ".bk-ti{font-size:12.5px;font-weight:800;line-height:1.25;margin-top:4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}",
+  ".bk-tz{font-size:11px;color:#5b7371;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+  ".bk-foot{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;font-size:11px;font-weight:800;color:" + TEAL_D + "}",
+  ".bk-like{color:" + CORAL_D + "}",
+  ".bk-sentinel{text-align:center;font-size:12.5px;font-weight:800;color:#5b7371;padding:6px 0 2px;min-height:20px}",
+  ".bk-none{border:2px dashed " + CORAL + ";border-radius:16px;padding:16px;text-align:center;font-size:13.5px;font-weight:700;background:#fff8f6}",
+  ".bk-tile.on{border-bottom-color:" + CORAL + "}",
+  ".bk-tile.on .bk-cover{box-shadow:0 0 0 3px " + CORAL + ",3px 4px 9px rgba(15,60,58,0.28)}",
+  ".bk-detail{grid-column:1 / -1;position:relative;width:100%;background:" + PAPER + ";border-radius:20px;border:3px solid " + TEAL + ";padding:12px 14px 16px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 18px rgba(15,157,148,0.18);margin:2px 0 6px;scroll-margin:12px}",
+  ".bk-dhead{display:flex;justify-content:space-between;align-items:center;gap:8px}",
+  ".bk-dlbl{font-size:11px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:" + TEAL_D + "}",
+  ".bk-close2{align-self:center}",
+  ".bk-morewrap{display:flex;justify-content:center;padding:2px 0}",
+  ".bk-more{cursor:pointer;border:2px solid " + TEAL + ";border-radius:999px;padding:10px 22px;font-size:14px;font-weight:900;font-family:inherit;color:#ffffff;background:" + TEAL + ";box-shadow:0 3px 8px rgba(15,157,148,0.3)}",
+  ".bk-close{align-self:flex-end;cursor:pointer;border:none;background:" + TEAL + ";color:#ffffff;border-radius:10px;padding:7px 12px;font-size:13px;font-weight:800;font-family:inherit}",
+  ".bk-dtop{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:start}",
+  ".bk-dcover{min-width:0}",
+  ".bk-dinfo{min-width:0;display:flex;flex-direction:column;gap:3px}",
+  ".bk-dti{font-family:" + DISPLAY + ";font-weight:900;font-size:19px;line-height:1.2;color:" + TEAL_D + ";overflow-wrap:anywhere}",
+  ".bk-dtz{font-size:14px;font-weight:700;color:#3b5452;margin-bottom:4px;overflow-wrap:anywhere}",
+  ".bk-dmeta{font-size:13px;line-height:1.4}",
+  ".bk-lbl{font-size:11px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:" + CORAL_D + ";margin-bottom:3px}",
+  ".bk-syn{border:2px solid " + CORAL + ";border-radius:16px;background:#fff8f6;padding:10px 12px;font-size:14px;line-height:1.5}",
+  ".bk-synp{margin:0 0 6px;white-space:pre-line;overflow-wrap:anywhere}.bk-synp:last-child{margin-bottom:0}",
+  ".bk-dtags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}",
+  ".bk-dtags .bk-lbl{width:100%}",
+  ".bk-tag{font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;background:#d9f5f1;color:" + TEAL_D + ";border:1.5px solid rgba(15,157,148,0.25);text-decoration:none}",
+  ".bk-tag.coral{background:#ffe6e1;color:#c2410c;border-color:#ffd2ca}",
+  ".bk-open{display:block;text-align:center;padding:12px 14px;border-radius:14px;background:" + CORAL + ";color:#ffffff;font-size:15px;font-weight:900;text-decoration:none;box-shadow:0 3px 8px rgba(226,85,74,0.35)}",
+  ".bk-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}",
+  ".bk-stat{border:2px solid #bfe9e4;border-radius:18px;background:#ffffff;box-shadow:0 4px 10px rgba(15,157,148,0.10);text-align:center;padding:9px 4px}",
+  ".bk-stat b{display:block;font-family:" + DISPLAY + ";font-weight:900;font-size:22px;color:" + TEAL_D + "}",
+  ".bk-stat small{font-size:11px;font-weight:700;color:#3b5452}",
+  ".bk-range{text-align:center;font-size:13px;font-weight:800;color:#3b5452}",
+  ".bk-sect{display:flex;align-items:center;gap:10px;margin:4px 0 0}",
+  ".bk-sect span{font-family:" + DISPLAY + ";font-weight:900;font-size:17px;background:#ffffff;color:" + TEAL_D + ";border:2px solid " + TEAL + ";box-shadow:0 3px 8px rgba(15,157,148,0.16);padding:4px 16px;border-radius:999px}",
+  ".bk-sect i{flex:1;height:0;border-top:3px dotted " + CORAL + "}",
+  ".bk-toptags{display:flex;flex-wrap:wrap;gap:6px}",
+  ".bk-toc{display:grid;grid-template-columns:1fr;gap:7px}",
+  ".bk-toc a,.bk-toc>span{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 12px;border:2px solid #bfe9e4;border-radius:14px;background:#ffffff;color:" + INK + ";text-decoration:none;font-weight:800;font-size:13.5px;box-shadow:0 3px 8px rgba(15,157,148,0.08);min-width:0}",
+  ".bk-toc small{font-weight:600;color:#5b7371;font-size:11.5px;text-align:right;flex:0 0 auto;white-space:nowrap}",
+  ".bk-tocn{font-family:" + DISPLAY + ";font-weight:900;color:#ffffff;border-radius:6px 10px 10px 6px;padding:3px 10px;white-space:normal;overflow-wrap:anywhere;max-width:100%;box-shadow:inset 3px 0 0 rgba(0,0,0,0.15)}",
+  ".bk-help{border:2px solid #bfe9e4;border-radius:18px;background:#ffffff;padding:10px 12px;font-size:13px;line-height:1.5}",
+  ".bk-credit{border:2px solid #bfe9e4;border-radius:18px;background:#ffffff;padding:10px 12px;font-size:13px;font-weight:800;text-align:center}",
+  ".bk-credit a{color:" + TEAL_D + "}",
+  ".bk-note{font-weight:500;font-size:11.5px;color:#5b7371;margin-top:3px}",
+  "@media (min-width: 600px){.bk-shelf{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:22px 14px}.bk-detail{max-width:760px;justify-self:center}.bk-dtop{grid-template-columns:160px 1fr}}",
+  "@media (min-width: 760px){.bk-toc{grid-template-columns:1fr 1fr}.bk-root{padding:16px}.bk-title{font-size:36px}}",
+  "@media (max-width: 360px){.bk-shelf{grid-template-columns:repeat(2,1fr)}.bk-dtop{grid-template-columns:100px 1fr}}",
+].join("");
+
+export default function App() {
+  return (
+    <Page title={TITLE} summary={SUMMARY} width="wide">
+      <style>{CSS}</style>
+      <div className="bk-root">
+        <header className="bk-banner">
+          <span className="bk-kicker">KATALOG NOVEL GL · 52SHUKU</span>
+          <div className="bk-title">{HEAD}</div>
+          <div className="bk-sub">{SUB}</div>
+        </header>
+        {INFO ? null : <ShelfNav />}
+        {INFO ? <Home /> : <Catalog />}
+        <ShelfNav />
+        <footer className="bk-credit">
+          <div>Sumber: <a href={SITE} target="_blank" rel="noopener noreferrer">52shuku.net · kategori GL</a> ↗</div>
+          <div className="bk-note">Katalog ini hanya memuat data singkat tiap novel (judul, penulis, tag, sinopsis satu kalimat, jumlah halaman). Untuk membaca, buka halaman novelnya di situs sumber.</div>
+        </footer>
+      </div>
+    </Page>
+  );
+}
