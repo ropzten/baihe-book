@@ -1,0 +1,36 @@
+{
+  "home": {
+    "title": "Rak Novel GL",
+    "slug": "52shuku-beranda"
+  },
+  "groups": {
+    "gl": { "title": "Katalog novel GL 52shuku" }
+  },
+  "pages": [
+    { "group": "gl", "folder": "52shuku", "title": "Rak Novel GL (beranda)", "id": "bde742b2-b7c0-4b0f-bde1-088c246f367f", "slug": "52shuku-beranda", "file": "src/pages/52shuku/52shuku-beranda.canvas.tsx" },
+    { "group": "gl", "folder": "52shuku", "title": "Rak 01", "id": "d889d602-12b7-41c5-8856-efa989b7d1f0", "slug": "52shuku-rak-01", "file": "src/pages/52shuku/52shuku-rak-01.canvas.tsx" },
+    { "group": "gl", "folder": "52shuku", "title": "Rak 02", "id": "b74002c8-93ac-4451-952e-88da148754ea", "slug": "52shuku-rak-02", "file": "src/pages/52shuku/52shuku-rak-02.canvas.tsx" },
+    { "group": "gl", "folder": "52shuku", "title": "Rak 03", "id": "14da7df6-0739-451d-b0d5-582974805898", "slug": "52shuku-rak-03", "file": "src/pages/52shuku/52shuku-rak-03.canvas.tsx" },
+    { "group": "gl", "folder": "52shuku", "title": "Rak 04", "id": "b385abea-3336-4aa4-a718-ab0a7eafbebf", "slug": "52shuku-rak-04", "file": "src/pages/52shuku/52shuku-rak-04.canvas.tsx" },
+    { "group": "gl", "folder": "52shuku", "title": "Rak 05", "id": "15a5ffc4-9271-4f40-b280-1520429b49b4", "slug": "52shuku-rak-05", "file": "src/pages/52shuku/52shuku-rak-05.canvas.tsx" },
+    { "group": "gl", "folder": "52shuku", "title": "Rak 06", "id": "079e9442-006f-4475-984a-bdd729a5ab02", "slug": "52shuku-rak-06", "file": "src/pages/52shuku/52shuku-rak-06.canvas.tsx" },
+    { "group": "gl", "folder": "52shuku", "title": "Rak 07", "id": "aae61539-159d-4465-8dc9-882561b2c302", "slug": "52shuku-rak-07", "file": "src/pages/52shuku/52shuku-rak-07.canvas.tsx" },
+    { "group": "gl", "folder": "52shuku", "title": "Rak 08", "id": "e072a8cb-0bf8-494a-9680-96f0a1fa33fa", "slug": "52shuku-rak-08", "file": "src/pages/52shuku/52shuku-rak-08.canvas.tsx" },
+    { "group": "gl", "folder": "52shuku", "title": "Rak 09", "id": "e979e985-91c2-4544-b870-00c8fa3397ae", "slug": "52shuku-rak-09", "file": "src/pages/52shuku/52shuku-rak-09.canvas.tsx" },
+    { "group": "gl", "folder": "52shuku", "title": "Rak 10", "id": "f13fa21a-5d43-441e-8bf4-a5f0592f3cd6", "slug": "52shuku-rak-10", "file": "src/pages/52shuku/52shuku-rak-10.canvas.tsx" },
+    { "group": "gl", "folder": "52shuku", "title": "Rak 11", "id": "19cf970b-2643-4f32-b4b2-28c7ae910eba", "slug": "52shuku-rak-11", "file": "src/pages/52shuku/52shuku-rak-11.canvas.tsx" },
+    { "group": "gl", "folder": "52shuku", "title": "Rak 12", "id": "dc48b9ba-729a-4bb9-8efc-5d74b40ec284", "slug": "52shuku-rak-12", "file": "src/pages/52shuku/52shuku-rak-12.canvas.tsx" },
+    { "group": "gl", "folder": "52shuku", "title": "Rak 13", "id": "2b8ede91-21f0-4966-8716-364de32d765e", "slug": "52shuku-rak-13", "file": "src/pages/52shuku/52shuku-rak-13.canvas.tsx" },
+    { "group": "gl", "folder": "52shuku", "title": "Rak 14", "id": "a7d6a5ae-1a95-46eb-9bb2-d829691697e9", "slug": "52shuku-rak-14", "file": "src/pages/52shuku/52shuku-rak-14.canvas.tsx" },
+    { "group": "gl", "folder": "52shuku", "title": "Rak 15", "id": "421d3ef6-f31c-4c71-8766-e73a7c7700d8", "slug": "52shuku-rak-15", "file": "src/pages/52shuku/52shuku-rak-15.canvas.tsx" },
+    { "group": "gl", "folder": "52shuku", "title": "Rak 16", "id": "99d9f25c-56cd-417f-b8c7-fa4448bd7a5d", "slug": "52shuku-rak-16", "file": "src/pages/52shuku/52shuku-rak-16.canvas.tsx" },
+    { "group": "gl", "folder": "52shuku", "title": "Rak 17", "id": "e759d043-ab2b-4446-ad19-2770d1a1dbf1", "slug": "52shuku-rak-17", "file": "src/pages/52shuku/52shuku-rak-17.canvas.tsx" },
+    { "group": "gl", "folder": "52shuku", "title": "Rak 18", "id": "ea3fbb05-4e5b-47a4-9e85-f0bf75732f8f", "slug": "52shuku-rak-18", "file": "src/pages/52shuku/52shuku-rak-18.canvas.tsx" },
+    { "group": "gl", "folder": "52shuku", "title": "Rak 19", "id": "7a6cccee-4783-454e-b77a-744d295eb8a4", "slug": "52shuku-rak-19", "file": "src/pages/52shuku/52shuku-rak-19.canvas.tsx" },
+    { "group": "gl", "folder": "52shuku", "title": "Rak 20", "id": "6156787c-49b3-4e8b-a30e-40f858b3d903", "slug": "52shuku-rak-20", "file": "src/pages/52shuku/52shuku-rak-20.canvas.tsx" },
+    { "group": "gl", "folder": "52shuku", "title": "Rak 21", "id": "f22e6542-6146-493b-b15a-d2a0c3cd09ad", "slug": "52shuku-rak-21", "file": "src/pages/52shuku/52shuku-rak-21.canvas.tsx" },
+    { "group": "gl", "folder": "52shuku", "title": "Rak 22", "id": "0071575d-6468-4c8e-8bfa-56b057b2445a", "slug": "52shuku-rak-22", "file": "src/pages/52shuku/52shuku-rak-22.canvas.tsx" },
+    { "group": "gl", "folder": "52shuku", "title": "Rak 23", "id": "ddfa4619-c578-4a9d-9a64-6cabcbbc34f8", "slug": "52shuku-rak-23", "file": "src/pages/52shuku/52shuku-rak-23.canvas.tsx" },
+    { "group": "gl", "folder": "52shuku", "title": "Cari Novel Mirip · 52shuku GL", "id": "ae5b9644-fd76-4419-bd62-d796cb715267", "slug": "52shuku-cari-novel-mirip", "file": "src/pages/52shuku/52shuku-cari-novel-mirip.canvas.tsx" }
+  ]
+}
