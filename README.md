@@ -1,6 +1,6 @@
 # Katalog novel GL 52shuku
 
-Situs statis GitHub Pages untuk katalog dalam novel GL 52shuku: beranda berwarna, 23 rak, dan Cari Novel Mirip.
+Situs statis GitHub Pages untuk katalog dalam novel GL 52shuku: beranda berwarna, 23 rak tanggal, 192 rak tag, dan Cari Novel Mirip.
 
 URL: https://ropzten.github.io/baihe-book/
 
@@ -11,6 +11,7 @@ Halaman yang disertakan:
 - `/baihe-book/` — Rak Novel GL (beranda katalog berwarna)
 - `/baihe-book/52shuku/52shuku-beranda/` — alias beranda yang sama
 - `/baihe-book/52shuku/52shuku-rak-01/` sampai `/baihe-book/52shuku/52shuku-rak-23/`
+- `/baihe-book/52shuku/52shuku-tag-000/` sampai `/baihe-book/52shuku/52shuku-tag-191/`
 - `/baihe-book/52shuku/52shuku-cari-novel-mirip/`
 
 Tidak ada halaman fanfic, dan tidak ada daftar putih arsip luar.

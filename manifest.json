@@ -4,33 +4,1746 @@
     "slug": "52shuku-beranda"
   },
   "groups": {
-    "gl": { "title": "Katalog novel GL 52shuku" }
+    "gl": {
+      "title": "Katalog novel GL 52shuku"
+    }
   },
   "pages": [
-    { "group": "gl", "folder": "52shuku", "title": "Rak Novel GL (beranda)", "id": "bde742b2-b7c0-4b0f-bde1-088c246f367f", "slug": "52shuku-beranda", "file": "src/pages/52shuku/52shuku-beranda.canvas.tsx" },
-    { "group": "gl", "folder": "52shuku", "title": "Rak 01", "id": "d889d602-12b7-41c5-8856-efa989b7d1f0", "slug": "52shuku-rak-01", "file": "src/pages/52shuku/52shuku-rak-01.canvas.tsx" },
-    { "group": "gl", "folder": "52shuku", "title": "Rak 02", "id": "b74002c8-93ac-4451-952e-88da148754ea", "slug": "52shuku-rak-02", "file": "src/pages/52shuku/52shuku-rak-02.canvas.tsx" },
-    { "group": "gl", "folder": "52shuku", "title": "Rak 03", "id": "14da7df6-0739-451d-b0d5-582974805898", "slug": "52shuku-rak-03", "file": "src/pages/52shuku/52shuku-rak-03.canvas.tsx" },
-    { "group": "gl", "folder": "52shuku", "title": "Rak 04", "id": "b385abea-3336-4aa4-a718-ab0a7eafbebf", "slug": "52shuku-rak-04", "file": "src/pages/52shuku/52shuku-rak-04.canvas.tsx" },
-    { "group": "gl", "folder": "52shuku", "title": "Rak 05", "id": "15a5ffc4-9271-4f40-b280-1520429b49b4", "slug": "52shuku-rak-05", "file": "src/pages/52shuku/52shuku-rak-05.canvas.tsx" },
-    { "group": "gl", "folder": "52shuku", "title": "Rak 06", "id": "079e9442-006f-4475-984a-bdd729a5ab02", "slug": "52shuku-rak-06", "file": "src/pages/52shuku/52shuku-rak-06.canvas.tsx" },
-    { "group": "gl", "folder": "52shuku", "title": "Rak 07", "id": "aae61539-159d-4465-8dc9-882561b2c302", "slug": "52shuku-rak-07", "file": "src/pages/52shuku/52shuku-rak-07.canvas.tsx" },
-    { "group": "gl", "folder": "52shuku", "title": "Rak 08", "id": "e072a8cb-0bf8-494a-9680-96f0a1fa33fa", "slug": "52shuku-rak-08", "file": "src/pages/52shuku/52shuku-rak-08.canvas.tsx" },
-    { "group": "gl", "folder": "52shuku", "title": "Rak 09", "id": "e979e985-91c2-4544-b870-00c8fa3397ae", "slug": "52shuku-rak-09", "file": "src/pages/52shuku/52shuku-rak-09.canvas.tsx" },
-    { "group": "gl", "folder": "52shuku", "title": "Rak 10", "id": "f13fa21a-5d43-441e-8bf4-a5f0592f3cd6", "slug": "52shuku-rak-10", "file": "src/pages/52shuku/52shuku-rak-10.canvas.tsx" },
-    { "group": "gl", "folder": "52shuku", "title": "Rak 11", "id": "19cf970b-2643-4f32-b4b2-28c7ae910eba", "slug": "52shuku-rak-11", "file": "src/pages/52shuku/52shuku-rak-11.canvas.tsx" },
-    { "group": "gl", "folder": "52shuku", "title": "Rak 12", "id": "dc48b9ba-729a-4bb9-8efc-5d74b40ec284", "slug": "52shuku-rak-12", "file": "src/pages/52shuku/52shuku-rak-12.canvas.tsx" },
-    { "group": "gl", "folder": "52shuku", "title": "Rak 13", "id": "2b8ede91-21f0-4966-8716-364de32d765e", "slug": "52shuku-rak-13", "file": "src/pages/52shuku/52shuku-rak-13.canvas.tsx" },
-    { "group": "gl", "folder": "52shuku", "title": "Rak 14", "id": "a7d6a5ae-1a95-46eb-9bb2-d829691697e9", "slug": "52shuku-rak-14", "file": "src/pages/52shuku/52shuku-rak-14.canvas.tsx" },
-    { "group": "gl", "folder": "52shuku", "title": "Rak 15", "id": "421d3ef6-f31c-4c71-8766-e73a7c7700d8", "slug": "52shuku-rak-15", "file": "src/pages/52shuku/52shuku-rak-15.canvas.tsx" },
-    { "group": "gl", "folder": "52shuku", "title": "Rak 16", "id": "99d9f25c-56cd-417f-b8c7-fa4448bd7a5d", "slug": "52shuku-rak-16", "file": "src/pages/52shuku/52shuku-rak-16.canvas.tsx" },
-    { "group": "gl", "folder": "52shuku", "title": "Rak 17", "id": "e759d043-ab2b-4446-ad19-2770d1a1dbf1", "slug": "52shuku-rak-17", "file": "src/pages/52shuku/52shuku-rak-17.canvas.tsx" },
-    { "group": "gl", "folder": "52shuku", "title": "Rak 18", "id": "ea3fbb05-4e5b-47a4-9e85-f0bf75732f8f", "slug": "52shuku-rak-18", "file": "src/pages/52shuku/52shuku-rak-18.canvas.tsx" },
-    { "group": "gl", "folder": "52shuku", "title": "Rak 19", "id": "7a6cccee-4783-454e-b77a-744d295eb8a4", "slug": "52shuku-rak-19", "file": "src/pages/52shuku/52shuku-rak-19.canvas.tsx" },
-    { "group": "gl", "folder": "52shuku", "title": "Rak 20", "id": "6156787c-49b3-4e8b-a30e-40f858b3d903", "slug": "52shuku-rak-20", "file": "src/pages/52shuku/52shuku-rak-20.canvas.tsx" },
-    { "group": "gl", "folder": "52shuku", "title": "Rak 21", "id": "f22e6542-6146-493b-b15a-d2a0c3cd09ad", "slug": "52shuku-rak-21", "file": "src/pages/52shuku/52shuku-rak-21.canvas.tsx" },
-    { "group": "gl", "folder": "52shuku", "title": "Rak 22", "id": "0071575d-6468-4c8e-8bfa-56b057b2445a", "slug": "52shuku-rak-22", "file": "src/pages/52shuku/52shuku-rak-22.canvas.tsx" },
-    { "group": "gl", "folder": "52shuku", "title": "Rak 23", "id": "ddfa4619-c578-4a9d-9a64-6cabcbbc34f8", "slug": "52shuku-rak-23", "file": "src/pages/52shuku/52shuku-rak-23.canvas.tsx" },
-    { "group": "gl", "folder": "52shuku", "title": "Cari Novel Mirip · 52shuku GL", "id": "ae5b9644-fd76-4419-bd62-d796cb715267", "slug": "52shuku-cari-novel-mirip", "file": "src/pages/52shuku/52shuku-cari-novel-mirip.canvas.tsx" }
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak Novel GL (beranda)",
+      "id": "bde742b2-b7c0-4b0f-bde1-088c246f367f",
+      "slug": "52shuku-beranda",
+      "file": "src/pages/52shuku/52shuku-beranda.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak 01",
+      "id": "d889d602-12b7-41c5-8856-efa989b7d1f0",
+      "slug": "52shuku-rak-01",
+      "file": "src/pages/52shuku/52shuku-rak-01.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak 02",
+      "id": "b74002c8-93ac-4451-952e-88da148754ea",
+      "slug": "52shuku-rak-02",
+      "file": "src/pages/52shuku/52shuku-rak-02.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak 03",
+      "id": "14da7df6-0739-451d-b0d5-582974805898",
+      "slug": "52shuku-rak-03",
+      "file": "src/pages/52shuku/52shuku-rak-03.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak 04",
+      "id": "b385abea-3336-4aa4-a718-ab0a7eafbebf",
+      "slug": "52shuku-rak-04",
+      "file": "src/pages/52shuku/52shuku-rak-04.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak 05",
+      "id": "15a5ffc4-9271-4f40-b280-1520429b49b4",
+      "slug": "52shuku-rak-05",
+      "file": "src/pages/52shuku/52shuku-rak-05.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak 06",
+      "id": "079e9442-006f-4475-984a-bdd729a5ab02",
+      "slug": "52shuku-rak-06",
+      "file": "src/pages/52shuku/52shuku-rak-06.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak 07",
+      "id": "aae61539-159d-4465-8dc9-882561b2c302",
+      "slug": "52shuku-rak-07",
+      "file": "src/pages/52shuku/52shuku-rak-07.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak 08",
+      "id": "e072a8cb-0bf8-494a-9680-96f0a1fa33fa",
+      "slug": "52shuku-rak-08",
+      "file": "src/pages/52shuku/52shuku-rak-08.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak 09",
+      "id": "e979e985-91c2-4544-b870-00c8fa3397ae",
+      "slug": "52shuku-rak-09",
+      "file": "src/pages/52shuku/52shuku-rak-09.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak 10",
+      "id": "f13fa21a-5d43-441e-8bf4-a5f0592f3cd6",
+      "slug": "52shuku-rak-10",
+      "file": "src/pages/52shuku/52shuku-rak-10.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak 11",
+      "id": "19cf970b-2643-4f32-b4b2-28c7ae910eba",
+      "slug": "52shuku-rak-11",
+      "file": "src/pages/52shuku/52shuku-rak-11.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak 12",
+      "id": "dc48b9ba-729a-4bb9-8efc-5d74b40ec284",
+      "slug": "52shuku-rak-12",
+      "file": "src/pages/52shuku/52shuku-rak-12.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak 13",
+      "id": "2b8ede91-21f0-4966-8716-364de32d765e",
+      "slug": "52shuku-rak-13",
+      "file": "src/pages/52shuku/52shuku-rak-13.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak 14",
+      "id": "a7d6a5ae-1a95-46eb-9bb2-d829691697e9",
+      "slug": "52shuku-rak-14",
+      "file": "src/pages/52shuku/52shuku-rak-14.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak 15",
+      "id": "421d3ef6-f31c-4c71-8766-e73a7c7700d8",
+      "slug": "52shuku-rak-15",
+      "file": "src/pages/52shuku/52shuku-rak-15.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak 16",
+      "id": "99d9f25c-56cd-417f-b8c7-fa4448bd7a5d",
+      "slug": "52shuku-rak-16",
+      "file": "src/pages/52shuku/52shuku-rak-16.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak 17",
+      "id": "e759d043-ab2b-4446-ad19-2770d1a1dbf1",
+      "slug": "52shuku-rak-17",
+      "file": "src/pages/52shuku/52shuku-rak-17.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak 18",
+      "id": "ea3fbb05-4e5b-47a4-9e85-f0bf75732f8f",
+      "slug": "52shuku-rak-18",
+      "file": "src/pages/52shuku/52shuku-rak-18.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak 19",
+      "id": "7a6cccee-4783-454e-b77a-744d295eb8a4",
+      "slug": "52shuku-rak-19",
+      "file": "src/pages/52shuku/52shuku-rak-19.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak 20",
+      "id": "6156787c-49b3-4e8b-a30e-40f858b3d903",
+      "slug": "52shuku-rak-20",
+      "file": "src/pages/52shuku/52shuku-rak-20.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak 21",
+      "id": "f22e6542-6146-493b-b15a-d2a0c3cd09ad",
+      "slug": "52shuku-rak-21",
+      "file": "src/pages/52shuku/52shuku-rak-21.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak 22",
+      "id": "0071575d-6468-4c8e-8bfa-56b057b2445a",
+      "slug": "52shuku-rak-22",
+      "file": "src/pages/52shuku/52shuku-rak-22.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak 23",
+      "id": "ddfa4619-c578-4a9d-9a64-6cabcbbc34f8",
+      "slug": "52shuku-rak-23",
+      "file": "src/pages/52shuku/52shuku-rak-23.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Cari Novel Mirip · 52shuku GL",
+      "id": "ae5b9644-fd76-4419-bd62-d796cb715267",
+      "slug": "52shuku-cari-novel-mirip",
+      "file": "src/pages/52shuku/52shuku-cari-novel-mirip.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Fanfiksi BL",
+      "id": "52shuku-tag-000",
+      "slug": "52shuku-tag-000",
+      "file": "src/pages/52shuku/52shuku-tag-000.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Somna",
+      "id": "52shuku-tag-001",
+      "slug": "52shuku-tag-001",
+      "file": "src/pages/52shuku/52shuku-tag-001.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · ABO",
+      "id": "52shuku-tag-002",
+      "slug": "52shuku-tag-002",
+      "file": "src/pages/52shuku/52shuku-tag-002.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Fanfiksi Harry Potter",
+      "id": "52shuku-tag-003",
+      "slug": "52shuku-tag-003",
+      "file": "src/pages/52shuku/52shuku-tag-003.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Era 70-an",
+      "id": "52shuku-tag-004",
+      "slug": "52shuku-tag-004",
+      "file": "src/pages/52shuku/52shuku-tag-004.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Dibenci semua orang",
+      "id": "52shuku-tag-005",
+      "slug": "52shuku-tag-005",
+      "file": "src/pages/52shuku/52shuku-tag-005.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Disukai semua orang",
+      "id": "52shuku-tag-006",
+      "slug": "52shuku-tag-006",
+      "file": "src/pages/52shuku/52shuku-tag-006.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Maret musim semi abadi",
+      "id": "52shuku-tag-007",
+      "slug": "52shuku-tag-007",
+      "file": "src/pages/52shuku/52shuku-tag-007.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Fantasi oriental",
+      "id": "52shuku-tag-008",
+      "slug": "52shuku-tag-008",
+      "file": "src/pages/52shuku/52shuku-tag-008.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Zombie",
+      "id": "52shuku-tag-009",
+      "slug": "52shuku-tag-009",
+      "file": "src/pages/52shuku/52shuku-tag-009.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Tokoh utama uke",
+      "id": "52shuku-tag-010",
+      "slug": "52shuku-tag-010",
+      "file": "src/pages/52shuku/52shuku-tag-010.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Tokoh utama seme",
+      "id": "52shuku-tag-011",
+      "slug": "52shuku-tag-011",
+      "file": "src/pages/52shuku/52shuku-tag-011.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Reuni setelah lama berpisah",
+      "id": "52shuku-tag-012",
+      "slug": "52shuku-tag-012",
+      "file": "src/pages/52shuku/52shuku-tag-012.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Sembilan sembilan harmoni",
+      "id": "52shuku-tag-013",
+      "slug": "52shuku-tag-013",
+      "file": "src/pages/52shuku/52shuku-tag-013.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Paman kaisar kesembilan",
+      "id": "52shuku-tag-014",
+      "slug": "52shuku-tag-014",
+      "file": "src/pages/52shuku/52shuku-tag-014.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Era 90-an",
+      "id": "52shuku-tag-015",
+      "slug": "52shuku-tag-015",
+      "file": "src/pages/52shuku/52shuku-tag-015.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Terhitung bebas",
+      "id": "52shuku-tag-016",
+      "slug": "52shuku-tag-016",
+      "file": "src/pages/52shuku/52shuku-tag-016.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Beli saham (dukung pasangan)",
+      "id": "52shuku-tag-017",
+      "slug": "52shuku-tag-017",
+      "file": "src/pages/52shuku/52shuku-tag-017.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Saling seme",
+      "id": "52shuku-tag-018",
+      "slug": "52shuku-tag-018",
+      "file": "src/pages/52shuku/52shuku-tag-018.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Xianxia",
+      "id": "52shuku-tag-019",
+      "slug": "52shuku-tag-019",
+      "file": "src/pages/52shuku/52shuku-tag-019.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Lintas dimensi",
+      "id": "52shuku-tag-020",
+      "slug": "52shuku-tag-020",
+      "file": "src/pages/52shuku/52shuku-tag-020.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Kultivasi",
+      "id": "52shuku-tag-021",
+      "slug": "52shuku-tag-021",
+      "file": "src/pages/52shuku/52shuku-tag-021.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Nikah dulu, cinta kemudian",
+      "id": "52shuku-tag-022",
+      "slug": "52shuku-tag-022",
+      "file": "src/pages/52shuku/52shuku-tag-022.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Cthulhu",
+      "id": "52shuku-tag-023",
+      "slug": "52shuku-tag-023",
+      "file": "src/pages/52shuku/52shuku-tag-023.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Era 80-an",
+      "id": "52shuku-tag-024",
+      "slug": "52shuku-tag-024",
+      "file": "src/pages/52shuku/52shuku-tag-024.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Tuan muda Xingchuan",
+      "id": "52shuku-tag-025",
+      "slug": "52shuku-tag-025",
+      "file": "src/pages/52shuku/52shuku-tag-025.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Perjalanan darat",
+      "id": "52shuku-tag-026",
+      "slug": "52shuku-tag-026",
+      "file": "src/pages/52shuku/52shuku-tag-026.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Enam kelopak ringan",
+      "id": "52shuku-tag-027",
+      "slug": "52shuku-tag-027",
+      "file": "src/pages/52shuku/52shuku-tag-027.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Era 60-an",
+      "id": "52shuku-tag-028",
+      "slug": "52shuku-tag-028",
+      "file": "src/pages/52shuku/52shuku-tag-028.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Membesarkan anak",
+      "id": "52shuku-tag-029",
+      "slug": "52shuku-tag-029",
+      "file": "src/pages/52shuku/52shuku-tag-029.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Investigasi kriminal",
+      "id": "52shuku-tag-030",
+      "slug": "52shuku-tag-030",
+      "file": "src/pages/52shuku/52shuku-tag-030.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Fanfiksi Jian Wang 3",
+      "id": "52shuku-tag-031",
+      "slug": "52shuku-tag-031",
+      "file": "src/pages/52shuku/52shuku-tag-031.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Qian Zuo",
+      "id": "52shuku-tag-032",
+      "slug": "52shuku-tag-032",
+      "file": "src/pages/52shuku/52shuku-tag-032.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Cerita episodik",
+      "id": "52shuku-tag-033",
+      "slug": "52shuku-tag-033",
+      "file": "src/pages/52shuku/52shuku-tag-033.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Fanfiksi sejarah",
+      "id": "52shuku-tag-034",
+      "slug": "52shuku-tag-034",
+      "file": "src/pages/52shuku/52shuku-tag-034.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Dua sudut pandang",
+      "id": "52shuku-tag-035",
+      "slug": "52shuku-tag-035",
+      "file": "src/pages/52shuku/52shuku-tag-035.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Keduanya terlahir kembali",
+      "id": "52shuku-tag-036",
+      "slug": "52shuku-tag-036",
+      "file": "src/pages/52shuku/52shuku-tag-036.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Yuri zaman kuno",
+      "id": "52shuku-tag-037",
+      "slug": "52shuku-tag-037",
+      "file": "src/pages/52shuku/52shuku-tag-037.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Romansa zaman kuno",
+      "id": "52shuku-tag-038",
+      "slug": "52shuku-tag-038",
+      "file": "src/pages/52shuku/52shuku-tag-038.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Dari zaman kuno ke masa kini",
+      "id": "52shuku-tag-039",
+      "slug": "52shuku-tag-039",
+      "file": "src/pages/52shuku/52shuku-tag-039.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Negeri ternama",
+      "id": "52shuku-tag-040",
+      "slug": "52shuku-tag-040",
+      "file": "src/pages/52shuku/52shuku-tag-040.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Fanfiksi Jujutsu Kaisen",
+      "id": "52shuku-tag-041",
+      "slug": "52shuku-tag-041",
+      "file": "src/pages/52shuku/52shuku-tag-041.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Pemalas",
+      "id": "52shuku-tag-042",
+      "slug": "52shuku-tag-042",
+      "file": "src/pages/52shuku/52shuku-tag-042.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Sentinel dan Guide",
+      "id": "52shuku-tag-043",
+      "slug": "52shuku-tag-043",
+      "file": "src/pages/52shuku/52shuku-tag-043.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Kesayangan semua orang",
+      "id": "52shuku-tag-044",
+      "slug": "52shuku-tag-044",
+      "file": "src/pages/52shuku/52shuku-tag-044.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Menimbun persediaan",
+      "id": "52shuku-tag-045",
+      "slug": "52shuku-tag-045",
+      "file": "src/pages/52shuku/52shuku-tag-045.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Membangun infrastruktur",
+      "id": "52shuku-tag-046",
+      "slug": "52shuku-tag-046",
+      "file": "src/pages/52shuku/52shuku-tag-046.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Balas dendam",
+      "id": "52shuku-tag-047",
+      "slug": "52shuku-tag-047",
+      "file": "src/pages/52shuku/52shuku-tag-047.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Burung malam",
+      "id": "52shuku-tag-048",
+      "slug": "52shuku-tag-048",
+      "file": "src/pages/52shuku/52shuku-tag-048.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Anak kesayangan langit",
+      "id": "52shuku-tag-049",
+      "slug": "52shuku-tag-049",
+      "file": "src/pages/52shuku/52shuku-tag-049.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Jodoh yang serasi",
+      "id": "52shuku-tag-050",
+      "slug": "52shuku-tag-050",
+      "file": "src/pages/52shuku/52shuku-tag-050.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Kehilangan ingatan",
+      "id": "52shuku-tag-051",
+      "slug": "52shuku-tag-051",
+      "file": "src/pages/52shuku/52shuku-tag-051.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Dunia perempuan berkuasa",
+      "id": "52shuku-tag-052",
+      "slug": "52shuku-tag-052",
+      "file": "src/pages/52shuku/52shuku-tag-052.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Tokoh wanita kuat",
+      "id": "52shuku-tag-053",
+      "slug": "52shuku-tag-053",
+      "file": "src/pages/52shuku/52shuku-tag-053.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Wanita menyamar jadi pria",
+      "id": "52shuku-tag-054",
+      "slug": "52shuku-tag-054",
+      "file": "src/pages/52shuku/52shuku-tag-054.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Tokoh pendukung wanita",
+      "id": "52shuku-tag-055",
+      "slug": "52shuku-tag-055",
+      "file": "src/pages/52shuku/52shuku-tag-055.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Dunia hiburan",
+      "id": "52shuku-tag-056",
+      "slug": "52shuku-tag-056",
+      "file": "src/pages/52shuku/52shuku-tag-056.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Setelah menikah",
+      "id": "52shuku-tag-057",
+      "slug": "52shuku-tag-057",
+      "file": "src/pages/52shuku/52shuku-tag-057.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Juara kelas",
+      "id": "52shuku-tag-058",
+      "slug": "52shuku-tag-058",
+      "file": "src/pages/52shuku/52shuku-tag-058.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Intrik rumah tangga bangsawan",
+      "id": "52shuku-tag-059",
+      "slug": "52shuku-tag-059",
+      "file": "src/pages/52shuku/52shuku-tag-059.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Intrik istana",
+      "id": "52shuku-tag-060",
+      "slug": "52shuku-tag-060",
+      "file": "src/pages/52shuku/52shuku-tag-060.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Penggemar pembenci kecil",
+      "id": "52shuku-tag-061",
+      "slug": "52shuku-tag-061",
+      "file": "src/pages/52shuku/52shuku-tag-061.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Manga shonen",
+      "id": "52shuku-tag-062",
+      "slug": "52shuku-tag-062",
+      "file": "src/pages/52shuku/52shuku-tag-062.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Guru dan murid",
+      "id": "52shuku-tag-063",
+      "slug": "52shuku-tag-063",
+      "file": "src/pages/52shuku/52shuku-tag-063.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Pasangan lebih muda",
+      "id": "52shuku-tag-064",
+      "slug": "52shuku-tag-064",
+      "file": "src/pages/52shuku/52shuku-tag-064.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Cerita era lampau",
+      "id": "52shuku-tag-065",
+      "slug": "52shuku-tag-065",
+      "file": "src/pages/52shuku/52shuku-tag-065.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Dunia pascakiamat tandus",
+      "id": "52shuku-tag-066",
+      "slug": "52shuku-tag-066",
+      "file": "src/pages/52shuku/52shuku-tag-066.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Benua dunia lain",
+      "id": "52shuku-tag-067",
+      "slug": "52shuku-tag-067",
+      "file": "src/pages/52shuku/52shuku-tag-067.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Dunia lain",
+      "id": "52shuku-tag-068",
+      "slug": "52shuku-tag-068",
+      "file": "src/pages/52shuku/52shuku-tag-068.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Merebut paksa",
+      "id": "52shuku-tag-069",
+      "slug": "52shuku-tag-069",
+      "file": "src/pages/52shuku/52shuku-tag-069.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Dua tokoh sama-sama kuat",
+      "id": "52shuku-tag-070",
+      "slug": "52shuku-tag-070",
+      "file": "src/pages/52shuku/52shuku-tag-070.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Aktor terbaik",
+      "id": "52shuku-tag-071",
+      "slug": "52shuku-tag-071",
+      "file": "src/pages/52shuku/52shuku-tag-071.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Murid",
+      "id": "52shuku-tag-072",
+      "slug": "52shuku-tag-072",
+      "file": "src/pages/52shuku/52shuku-tag-072.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Menjinakkan binatang",
+      "id": "52shuku-tag-073",
+      "slug": "52shuku-tag-073",
+      "file": "src/pages/52shuku/52shuku-tag-073.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Wanita dewasa anggun",
+      "id": "52shuku-tag-074",
+      "slug": "52shuku-tag-074",
+      "file": "src/pages/52shuku/52shuku-tag-074.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Setia seperti anjing",
+      "id": "52shuku-tag-075",
+      "slug": "52shuku-tag-075",
+      "file": "src/pages/52shuku/52shuku-tag-075.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Lintas dunia cepat",
+      "id": "52shuku-tag-076",
+      "slug": "52shuku-tag-076",
+      "file": "src/pages/52shuku/52shuku-tag-076.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Cinta pada satu orang",
+      "id": "52shuku-tag-077",
+      "slug": "52shuku-tag-077",
+      "file": "src/pages/52shuku/52shuku-tag-077.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Ge Yunqi",
+      "id": "52shuku-tag-078",
+      "slug": "52shuku-tag-078",
+      "file": "src/pages/52shuku/52shuku-tag-078.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Berganti peran seme",
+      "id": "52shuku-tag-079",
+      "slug": "52shuku-tag-079",
+      "file": "src/pages/52shuku/52shuku-tag-079.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Haikyuu",
+      "id": "52shuku-tag-080",
+      "slug": "52shuku-tag-080",
+      "file": "src/pages/52shuku/52shuku-tag-080.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Detektif",
+      "id": "52shuku-tag-081",
+      "slug": "52shuku-tag-081",
+      "file": "src/pages/52shuku/52shuku-tag-081.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Penyelamatan",
+      "id": "52shuku-tag-082",
+      "slug": "52shuku-tag-082",
+      "file": "src/pages/52shuku/52shuku-tag-082.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Lian Zhou",
+      "id": "52shuku-tag-083",
+      "slug": "52shuku-tag-083",
+      "file": "src/pages/52shuku/52shuku-tag-083.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Fanfiksi Bungou Stray Dogs",
+      "id": "52shuku-tag-084",
+      "slug": "52shuku-tag-084",
+      "file": "src/pages/52shuku/52shuku-tag-084.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Muncikari yang anggun",
+      "id": "52shuku-tag-085",
+      "slug": "52shuku-tag-085",
+      "file": "src/pages/52shuku/52shuku-tag-085.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Tanpa pasangan",
+      "id": "52shuku-tag-086",
+      "slug": "52shuku-tag-086",
+      "file": "src/pages/52shuku/52shuku-tag-086.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Dunia tanpa batas",
+      "id": "52shuku-tag-087",
+      "slug": "52shuku-tag-087",
+      "file": "src/pages/52shuku/52shuku-tag-087.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Shi Wuyi",
+      "id": "52shuku-tag-088",
+      "slug": "52shuku-tag-088",
+      "file": "src/pages/52shuku/52shuku-tag-088.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Antariksa",
+      "id": "52shuku-tag-089",
+      "slug": "52shuku-tag-089",
+      "file": "src/pages/52shuku/52shuku-tag-089.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Semalam belum pulang",
+      "id": "52shuku-tag-090",
+      "slug": "52shuku-tag-090",
+      "file": "src/pages/52shuku/52shuku-tag-090.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Cinta diam-diam",
+      "id": "52shuku-tag-091",
+      "slug": "52shuku-tag-091",
+      "file": "src/pages/52shuku/52shuku-tag-091.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Pengganti",
+      "id": "52shuku-tag-092",
+      "slug": "52shuku-tag-092",
+      "file": "src/pages/52shuku/52shuku-tag-092.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Bulan jatuh musim panas",
+      "id": "52shuku-tag-093",
+      "slug": "52shuku-tag-093",
+      "file": "src/pages/52shuku/52shuku-tag-093.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Ada hujan deras",
+      "id": "52shuku-tag-094",
+      "slug": "52shuku-tag-094",
+      "file": "src/pages/52shuku/52shuku-tag-094.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Kayu mengikuti angin",
+      "id": "52shuku-tag-095",
+      "slug": "52shuku-tag-095",
+      "file": "src/pages/52shuku/52shuku-tag-095.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Kiamat",
+      "id": "52shuku-tag-096",
+      "slug": "52shuku-tag-096",
+      "file": "src/pages/52shuku/52shuku-tag-096.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Intrik kekuasaan",
+      "id": "52shuku-tag-097",
+      "slug": "52shuku-tag-097",
+      "file": "src/pages/52shuku/52shuku-tag-097.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Fanfiksi Detektif Conan",
+      "id": "52shuku-tag-098",
+      "slug": "52shuku-tag-098",
+      "file": "src/pages/52shuku/52shuku-tag-098.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Kehidupan sekolah",
+      "id": "52shuku-tag-099",
+      "slug": "52shuku-tag-099",
+      "file": "src/pages/52shuku/52shuku-tag-099.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Simulator",
+      "id": "52shuku-tag-100",
+      "slug": "52shuku-tag-100",
+      "file": "src/pages/52shuku/52shuku-tag-100.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Musuh yang jadi kekasih",
+      "id": "52shuku-tag-101",
+      "slug": "52shuku-tag-101",
+      "file": "src/pages/52shuku/52shuku-tag-101.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Lidah tajam",
+      "id": "52shuku-tag-102",
+      "slug": "52shuku-tag-102",
+      "file": "src/pages/52shuku/52shuku-tag-102.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Era Republik Tiongkok",
+      "id": "52shuku-tag-103",
+      "slug": "52shuku-tag-103",
+      "file": "src/pages/52shuku/52shuku-tag-103.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Chi Xin",
+      "id": "52shuku-tag-104",
+      "slug": "52shuku-tag-104",
+      "file": "src/pages/52shuku/52shuku-tag-104.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Kocak",
+      "id": "52shuku-tag-105",
+      "slug": "52shuku-tag-105",
+      "file": "src/pages/52shuku/52shuku-tag-105.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Zaman purba mitologis",
+      "id": "52shuku-tag-106",
+      "slug": "52shuku-tag-106",
+      "file": "src/pages/52shuku/52shuku-tag-106.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · One Piece",
+      "id": "52shuku-tag-107",
+      "slug": "52shuku-tag-107",
+      "file": "src/pages/52shuku/52shuku-tag-107.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Tu Erting",
+      "id": "52shuku-tag-108",
+      "slug": "52shuku-tag-108",
+      "file": "src/pages/52shuku/52shuku-tag-108.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Qing Lian",
+      "id": "52shuku-tag-109",
+      "slug": "52shuku-tag-109",
+      "file": "src/pages/52shuku/52shuku-tag-109.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Masuk ke Dinasti Qing",
+      "id": "52shuku-tag-110",
+      "slug": "52shuku-tag-110",
+      "file": "src/pages/52shuku/52shuku-tag-110.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Hangat",
+      "id": "52shuku-tag-111",
+      "slug": "52shuku-tag-111",
+      "file": "src/pages/52shuku/52shuku-tag-111.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Nuansa Hong Kong",
+      "id": "52shuku-tag-112",
+      "slug": "52shuku-tag-112",
+      "file": "src/pages/52shuku/52shuku-tag-112.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Fanfiksi Naruto",
+      "id": "52shuku-tag-113",
+      "slug": "52shuku-tag-113",
+      "file": "src/pages/52shuku/52shuku-tag-113.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Tukar jiwa",
+      "id": "52shuku-tag-114",
+      "slug": "52shuku-tag-114",
+      "file": "src/pages/52shuku/52shuku-tag-114.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Tokoh tumbal",
+      "id": "52shuku-tag-115",
+      "slug": "52shuku-tag-115",
+      "file": "src/pages/52shuku/52shuku-tag-115.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Xi Feiyun",
+      "id": "52shuku-tag-116",
+      "slug": "52shuku-tag-116",
+      "file": "src/pages/52shuku/52shuku-tag-116.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Memuaskan",
+      "id": "52shuku-tag-117",
+      "slug": "52shuku-tag-117",
+      "file": "src/pages/52shuku/52shuku-tag-117.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Pasukan khusus",
+      "id": "52shuku-tag-118",
+      "slug": "52shuku-tag-118",
+      "file": "src/pages/52shuku/52shuku-tag-118.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Metafisika",
+      "id": "52shuku-tag-119",
+      "slug": "52shuku-tag-119",
+      "file": "src/pages/52shuku/52shuku-tag-119.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Yuri modern",
+      "id": "52shuku-tag-120",
+      "slug": "52shuku-tag-120",
+      "file": "src/pages/52shuku/52shuku-tag-120.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Romansa modern",
+      "id": "52shuku-tag-121",
+      "slug": "52shuku-tag-121",
+      "file": "src/pages/52shuku/52shuku-tag-121.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Manis dan dimanja",
+      "id": "52shuku-tag-122",
+      "slug": "52shuku-tag-122",
+      "file": "src/pages/52shuku/52shuku-tag-122.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Melahirkan anak",
+      "id": "52shuku-tag-123",
+      "slug": "52shuku-tag-123",
+      "file": "src/pages/52shuku/52shuku-tag-123.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Esports",
+      "id": "52shuku-tag-124",
+      "slug": "52shuku-tag-124",
+      "file": "src/pages/52shuku/52shuku-tag-124.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Raja cerita sampingan",
+      "id": "52shuku-tag-125",
+      "slug": "52shuku-tag-125",
+      "file": "src/pages/52shuku/52shuku-tag-125.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Yandere",
+      "id": "52shuku-tag-126",
+      "slug": "52shuku-tag-126",
+      "file": "src/pages/52shuku/52shuku-tag-126.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Cinta pertama yang tak terlupakan",
+      "id": "52shuku-tag-127",
+      "slug": "52shuku-tag-127",
+      "file": "src/pages/52shuku/52shuku-tag-127.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Pemburu makam",
+      "id": "52shuku-tag-128",
+      "slug": "52shuku-tag-128",
+      "file": "src/pages/52shuku/52shuku-tag-128.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Fanfiksi Catatan Pencuri Makam",
+      "id": "52shuku-tag-129",
+      "slug": "52shuku-tag-129",
+      "file": "src/pages/52shuku/52shuku-tag-129.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Siaran langsung",
+      "id": "52shuku-tag-130",
+      "slug": "52shuku-tag-130",
+      "file": "src/pages/52shuku/52shuku-tag-130.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Cinta dan benci",
+      "id": "52shuku-tag-131",
+      "slug": "52shuku-tag-131",
+      "file": "src/pages/52shuku/52shuku-tag-131.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Rujuk kembali",
+      "id": "52shuku-tag-132",
+      "slug": "52shuku-tag-132",
+      "file": "src/pages/52shuku/52shuku-tag-132.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Qi Jiu",
+      "id": "52shuku-tag-133",
+      "slug": "52shuku-tag-133",
+      "file": "src/pages/52shuku/52shuku-tag-133.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Orang superkaya",
+      "id": "52shuku-tag-134",
+      "slug": "52shuku-tag-134",
+      "file": "src/pages/52shuku/52shuku-tag-134.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Bertani dan membangun hidup",
+      "id": "52shuku-tag-135",
+      "slug": "52shuku-tag-135",
+      "file": "src/pages/52shuku/52shuku-tag-135.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Ujian kekaisaran",
+      "id": "52shuku-tag-136",
+      "slug": "52shuku-tag-136",
+      "file": "src/pages/52shuku/52shuku-tag-136.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Fiksi ilmiah",
+      "id": "52shuku-tag-137",
+      "slug": "52shuku-tag-137",
+      "file": "src/pages/52shuku/52shuku-tag-137.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Ruang dimensi pribadi",
+      "id": "52shuku-tag-138",
+      "slug": "52shuku-tag-138",
+      "file": "src/pages/52shuku/52shuku-tag-138.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Masuk ke dunia novel",
+      "id": "52shuku-tag-139",
+      "slug": "52shuku-tag-139",
+      "file": "src/pages/52shuku/52shuku-tag-139.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Pria kasar",
+      "id": "52shuku-tag-140",
+      "slug": "52shuku-tag-140",
+      "file": "src/pages/52shuku/52shuku-tag-140.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Sistem",
+      "id": "52shuku-tag-141",
+      "slug": "52shuku-tag-141",
+      "file": "src/pages/52shuku/52shuku-tag-141.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Alur sistem",
+      "id": "52shuku-tag-142",
+      "slug": "52shuku-tag-142",
+      "file": "src/pages/52shuku/52shuku-tag-142.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Fanfiksi Impian Paviliun Merah",
+      "id": "52shuku-tag-143",
+      "slug": "52shuku-tag-143",
+      "file": "src/pages/52shuku/52shuku-tag-143.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Mengelola usaha",
+      "id": "52shuku-tag-144",
+      "slug": "52shuku-tag-144",
+      "file": "src/pages/52shuku/52shuku-tag-144.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Lintas drama",
+      "id": "52shuku-tag-145",
+      "slug": "52shuku-tag-145",
+      "file": "src/pages/52shuku/52shuku-tag-145.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Lintas dunia silat",
+      "id": "52shuku-tag-146",
+      "slug": "52shuku-tag-146",
+      "file": "src/pages/52shuku/52shuku-tag-146.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Lintas anime",
+      "id": "52shuku-tag-147",
+      "slug": "52shuku-tag-147",
+      "file": "src/pages/52shuku/52shuku-tag-147.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Lintas film Barat",
+      "id": "52shuku-tag-148",
+      "slug": "52shuku-tag-148",
+      "file": "src/pages/52shuku/52shuku-tag-148.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Fanfiksi Prince of Tennis",
+      "id": "52shuku-tag-149",
+      "slug": "52shuku-tag-149",
+      "file": "src/pages/52shuku/52shuku-tag-149.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Cantik, kuat, tragis",
+      "id": "52shuku-tag-150",
+      "slug": "52shuku-tag-150",
+      "file": "src/pages/52shuku/52shuku-tag-150.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Kuliner",
+      "id": "52shuku-tag-151",
+      "slug": "52shuku-tag-151",
+      "file": "src/pages/52shuku/52shuku-tag-151.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Banyak tokoh",
+      "id": "52shuku-tag-152",
+      "slug": "52shuku-tag-152",
+      "file": "src/pages/52shuku/52shuku-tag-152.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Gim daring",
+      "id": "52shuku-tag-153",
+      "slug": "52shuku-tag-153",
+      "file": "src/pages/52shuku/52shuku-tag-153.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Dunia kerja",
+      "id": "52shuku-tag-154",
+      "slug": "52shuku-tag-154",
+      "file": "src/pages/52shuku/52shuku-tag-154.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Licik di balik senyum",
+      "id": "52shuku-tag-155",
+      "slug": "52shuku-tag-155",
+      "file": "src/pages/52shuku/52shuku-tag-155.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Hewan peliharaan lucu",
+      "id": "52shuku-tag-156",
+      "slug": "52shuku-tag-156",
+      "file": "src/pages/52shuku/52shuku-tag-156.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Lan Miaomiao",
+      "id": "52shuku-tag-157",
+      "slug": "52shuku-tag-157",
+      "file": "src/pages/52shuku/52shuku-tag-157.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Cinta penuh derita",
+      "id": "52shuku-tag-158",
+      "slug": "52shuku-tag-158",
+      "file": "src/pages/52shuku/52shuku-tag-158.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Penuh derita",
+      "id": "52shuku-tag-159",
+      "slug": "52shuku-tag-159",
+      "file": "src/pages/52shuku/52shuku-tag-159.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Bangsa serangga",
+      "id": "52shuku-tag-160",
+      "slug": "52shuku-tag-160",
+      "file": "src/pages/52shuku/52shuku-tag-160.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Brokoli tumis telur",
+      "id": "52shuku-tag-161",
+      "slug": "52shuku-tag-161",
+      "file": "src/pages/52shuku/52shuku-tag-161.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Fantasi Barat",
+      "id": "52shuku-tag-162",
+      "slug": "52shuku-tag-162",
+      "file": "src/pages/52shuku/52shuku-tag-162.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Benci musim panas",
+      "id": "52shuku-tag-163",
+      "slug": "52shuku-tag-163",
+      "file": "src/pages/52shuku/52shuku-tag-163.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Membaca pikiran",
+      "id": "52shuku-tag-164",
+      "slug": "52shuku-tag-164",
+      "file": "src/pages/52shuku/52shuku-tag-164.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · CEO keluarga kaya",
+      "id": "52shuku-tag-165",
+      "slug": "52shuku-tag-165",
+      "file": "src/pages/52shuku/52shuku-tag-165.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Novel ringan",
+      "id": "52shuku-tag-166",
+      "slug": "52shuku-tag-166",
+      "file": "src/pages/52shuku/52shuku-tag-166.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Ringan",
+      "id": "52shuku-tag-167",
+      "slug": "52shuku-tag-167",
+      "file": "src/pages/52shuku/52shuku-tag-167.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Menyesal setelah ditinggal",
+      "id": "52shuku-tag-168",
+      "slug": "52shuku-tag-168",
+      "file": "src/pages/52shuku/52shuku-tag-168.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Bangkit dari keterpurukan",
+      "id": "52shuku-tag-169",
+      "slug": "52shuku-tag-169",
+      "file": "src/pages/52shuku/52shuku-tag-169.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Kehidupan kota",
+      "id": "52shuku-tag-170",
+      "slug": "52shuku-tag-170",
+      "file": "src/pages/52shuku/52shuku-tag-170.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Zuiyu Xinglan",
+      "id": "52shuku-tag-171",
+      "slug": "52shuku-tag-171",
+      "file": "src/pages/52shuku/52shuku-tag-171.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Zuifenglin",
+      "id": "52shuku-tag-172",
+      "slug": "52shuku-tag-172",
+      "file": "src/pages/52shuku/52shuku-tag-172.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Liyu nomor satu",
+      "id": "52shuku-tag-173",
+      "slug": "52shuku-tag-173",
+      "file": "src/pages/52shuku/52shuku-tag-173.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Penggoda",
+      "id": "52shuku-tag-174",
+      "slug": "52shuku-tag-174",
+      "file": "src/pages/52shuku/52shuku-tag-174.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Kuo Le tanpa es",
+      "id": "52shuku-tag-175",
+      "slug": "52shuku-tag-175",
+      "file": "src/pages/52shuku/52shuku-tag-175.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Fanfiksi Onmyoji",
+      "id": "52shuku-tag-176",
+      "slug": "52shuku-tag-176",
+      "file": "src/pages/52shuku/52shuku-tag-176.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Hugo orang Paris",
+      "id": "52shuku-tag-177",
+      "slug": "52shuku-tag-177",
+      "file": "src/pages/52shuku/52shuku-tag-177.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · CEO dominan",
+      "id": "52shuku-tag-178",
+      "slug": "52shuku-tag-178",
+      "file": "src/pages/52shuku/52shuku-tag-178.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Teman masa kecil",
+      "id": "52shuku-tag-179",
+      "slug": "52shuku-tag-179",
+      "file": "src/pages/52shuku/52shuku-tag-179.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Dunia hiburan Korea",
+      "id": "52shuku-tag-180",
+      "slug": "52shuku-tag-180",
+      "file": "src/pages/52shuku/52shuku-tag-180.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Feifei",
+      "id": "52shuku-tag-181",
+      "slug": "52shuku-tag-181",
+      "file": "src/pages/52shuku/52shuku-tag-181.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Bing Gege",
+      "id": "52shuku-tag-182",
+      "slug": "52shuku-tag-182",
+      "file": "src/pages/52shuku/52shuku-tag-182.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Identitas rahasia",
+      "id": "52shuku-tag-183",
+      "slug": "52shuku-tag-183",
+      "file": "src/pages/52shuku/52shuku-tag-183.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Bunga di puncak (sosok dingin)",
+      "id": "52shuku-tag-184",
+      "slug": "52shuku-tag-184",
+      "file": "src/pages/52shuku/52shuku-tag-184.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Pejabat tinggi",
+      "id": "52shuku-tag-185",
+      "slug": "52shuku-tag-185",
+      "file": "src/pages/52shuku/52shuku-tag-185.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Fanfiksi Demon Slayer",
+      "id": "52shuku-tag-186",
+      "slug": "52shuku-tag-186",
+      "file": "src/pages/52shuku/52shuku-tag-186.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Buah segar kecil",
+      "id": "52shuku-tag-187",
+      "slug": "52shuku-tag-187",
+      "file": "src/pages/52shuku/52shuku-tag-187.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Jing Ji",
+      "id": "52shuku-tag-188",
+      "slug": "52shuku-tag-188",
+      "file": "src/pages/52shuku/52shuku-tag-188.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Shuhe Gaoge",
+      "id": "52shuku-tag-189",
+      "slug": "52shuku-tag-189",
+      "file": "src/pages/52shuku/52shuku-tag-189.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Naga",
+      "id": "52shuku-tag-190",
+      "slug": "52shuku-tag-190",
+      "file": "src/pages/52shuku/52shuku-tag-190.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak tag · Tokoh serba hebat",
+      "id": "52shuku-tag-191",
+      "slug": "52shuku-tag-191",
+      "file": "src/pages/52shuku/52shuku-tag-191.canvas.tsx"
+    }
   ]
 }

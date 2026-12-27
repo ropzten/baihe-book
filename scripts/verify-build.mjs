@@ -16,10 +16,11 @@ if (!existsSync(dist)) fail("dist/ is missing; run npm run build first");
 const expectedSlugs = [
   "52shuku-beranda",
   ...Array.from({ length: 23 }, (_, i) => `52shuku-rak-${String(i + 1).padStart(2, "0")}`),
+  ...Array.from({ length: 192 }, (_, i) => `52shuku-tag-${String(i).padStart(3, "0")}`),
   "52shuku-cari-novel-mirip",
 ];
 
-if (manifest.pages.length !== 25) fail(`manifest lists ${manifest.pages.length} pages, expected 25`);
+if (manifest.pages.length !== 217) fail(`manifest lists ${manifest.pages.length} pages, expected 217`);
 for (const slug of expectedSlugs) {
   if (!manifest.pages.some((page) => page.slug === slug)) fail(`manifest missing ${slug}`);
 }
@@ -96,6 +97,14 @@ if (existsSync(dist)) {
   }
   if (!sawCatalogBanner) fail("built JS is missing the colored catalog banner");
   if (!sawShelfLabel) fail("built JS is missing colored shelf labels");
+
+  const homeBundle = jsFiles.map((file) => readFileSync(file, "utf8")).join("\n");
+  if (!homeBundle.includes("Rak tag") || !homeBundle.includes("52shuku-tag-122")) {
+    fail("built JS is missing tag shelf browsing");
+  }
+  if (!homeBundle.includes("10.256") && !homeBundle.includes("10256")) {
+    fail("built JS is missing the updated novel count");
+  }
 }
 
 if (errors.length) {
@@ -106,7 +115,7 @@ if (errors.length) {
 
 console.log("Build verification passed:");
 console.log("- homepage is the colored 52shuku beranda");
-console.log("- 25 catalog pages are present");
+console.log("- 217 catalog pages are present, including 192 tag shelves");
 console.log("- no fanfic pages or fanfic links");
 console.log("- noindex, nofollow and robots.txt are present");
 console.log("- white outer archive list is not the homepage");
