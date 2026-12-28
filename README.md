@@ -1,6 +1,6 @@
 # Katalog novel GL 52shuku
 
-Situs statis GitHub Pages untuk katalog dalam novel GL 52shuku: beranda berwarna, 23 rak tanggal, 209 rak tag, dan Cari Novel Mirip.
+Situs statis GitHub Pages untuk katalog dalam novel GL 52shuku: beranda berwarna, 23 rak tanggal, 209 rak tag, Rak Penulis Favorit, Rak Penulis Paling Disukai, dan Cari Novel Mirip.
 
 URL: https://ropzten.github.io/baihe-book/
 
@@ -11,12 +11,16 @@ Halaman yang disertakan:
 - `/baihe-book/` — Rak Novel GL (beranda katalog berwarna)
 - `/baihe-book/52shuku/52shuku-beranda/` — alias beranda yang sama
 - `/baihe-book/52shuku/52shuku-rak-01/` sampai `/baihe-book/52shuku/52shuku-rak-23/`
+- `/baihe-book/52shuku/52shuku-rak-penulis-favorit/` — Rak Penulis Favorit
+- `/baihe-book/52shuku/52shuku-rak-penulis-paling-disukai/` — Rak Penulis Paling Disukai
 - `/baihe-book/52shuku/52shuku-tag-000/` sampai `/baihe-book/52shuku/52shuku-tag-208/`
 - `/baihe-book/52shuku/52shuku-cari-novel-mirip/`
 
 Tidak ada halaman fanfic, dan tidak ada daftar putih arsip luar.
 
 Semua halaman memakai `<meta name="robots" content="noindex, nofollow">`. `public/robots.txt` berisi `User-agent: *` dan `Disallow: /`.
+
+Setiap halaman juga menampilkan footer daftar pustaka yang menautkan ke [Daftar pustaka](https://ropzten.github.io/daftar-pustaka/) dan [Fanfic book](https://ropzten.github.io/fanfic-book/). Baihe book ditandai sebagai situs yang sedang dibuka.
 
 ## Pengembangan
 

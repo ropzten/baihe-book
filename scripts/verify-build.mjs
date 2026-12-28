@@ -17,10 +17,12 @@ const expectedSlugs = [
   "52shuku-beranda",
   ...Array.from({ length: 23 }, (_, i) => `52shuku-rak-${String(i + 1).padStart(2, "0")}`),
   ...Array.from({ length: 209 }, (_, i) => `52shuku-tag-${String(i).padStart(3, "0")}`),
+  "52shuku-rak-penulis-favorit",
+  "52shuku-rak-penulis-paling-disukai",
   "52shuku-cari-novel-mirip",
 ];
 
-if (manifest.pages.length !== 234) fail(`manifest lists ${manifest.pages.length} pages, expected 234`);
+if (manifest.pages.length !== 236) fail(`manifest lists ${manifest.pages.length} pages, expected 236`);
 for (const slug of expectedSlugs) {
   if (!manifest.pages.some((page) => page.slug === slug)) fail(`manifest missing ${slug}`);
 }
@@ -105,6 +107,12 @@ if (existsSync(dist)) {
   if (!homeBundle.includes("10.256") && !homeBundle.includes("10256")) {
     fail("built JS is missing the updated novel count");
   }
+  if (!homeBundle.includes("https://ropzten.github.io/daftar-pustaka/") || !homeBundle.includes("https://ropzten.github.io/fanfic-book/")) {
+    fail("built JS is missing the library footer links");
+  }
+  if (!homeBundle.includes("Daftar pustaka kita") || !homeBundle.includes("Baihe book")) {
+    fail("built JS is missing the library footer labels");
+  }
 }
 
 if (errors.length) {
@@ -115,7 +123,7 @@ if (errors.length) {
 
 console.log("Build verification passed:");
 console.log("- homepage is the colored 52shuku beranda");
-console.log("- 234 catalog pages are present, including 209 tag shelves");
+console.log("- 236 catalog pages are present, including 209 tag shelves, Rak Penulis Favorit, and Rak Penulis Paling Disukai");
 console.log("- no fanfic pages or fanfic links");
 console.log("- noindex, nofollow and robots.txt are present");
 console.log("- white outer archive list is not the homepage");

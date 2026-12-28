@@ -32,3 +32,38 @@ body {
   color: #0f172a;
   border-color: #94a3b8;
 }
+
+.library-footer {
+  margin: 0 8px 18px;
+  border: 2px solid #bfe9e4;
+  border-radius: 18px;
+  background: #ffffff;
+  padding: 10px 12px;
+  color: #1f3b3a;
+  font: 800 13px/1.45 "Hiragino Sans", "Noto Sans JP", "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(15, 157, 148, 0.08);
+}
+
+.library-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 8px;
+  margin-top: 4px;
+}
+
+.library-footer a {
+  color: #0b6f6a;
+}
+
+.library-here {
+  color: #0f9d94;
+}
+
+@media (min-width: 760px) {
+  .library-footer {
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+}

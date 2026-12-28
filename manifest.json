@@ -204,6 +204,22 @@
     {
       "group": "gl",
       "folder": "52shuku",
+      "title": "Rak Penulis Favorit",
+      "id": "52shuku-rak-penulis-favorit",
+      "slug": "52shuku-rak-penulis-favorit",
+      "file": "src/pages/52shuku/52shuku-rak-penulis-favorit.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
+      "title": "Rak Penulis Paling Disukai",
+      "id": "52shuku-rak-penulis-paling-disukai",
+      "slug": "52shuku-rak-penulis-paling-disukai",
+      "file": "src/pages/52shuku/52shuku-rak-penulis-paling-disukai.canvas.tsx"
+    },
+    {
+      "group": "gl",
+      "folder": "52shuku",
       "title": "Cari Novel Mirip · 52shuku GL",
       "id": "ae5b9644-fd76-4419-bd62-d796cb715267",
       "slug": "52shuku-cari-novel-mirip",

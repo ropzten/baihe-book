@@ -60,6 +60,16 @@ export function Page({
         </a>
       )}
       {children}
+      <footer className="library-footer">
+        <div>Daftar pustaka kita</div>
+        <div className="library-links">
+          <a href="https://ropzten.github.io/daftar-pustaka/" target="_blank" rel="noopener noreferrer">Daftar pustaka</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://ropzten.github.io/fanfic-book/" target="_blank" rel="noopener noreferrer">Fanfic book</a>
+          <span aria-hidden="true">·</span>
+          <span className="library-here">Baihe book</span>
+        </div>
+      </footer>
     </div>
   );
 }
