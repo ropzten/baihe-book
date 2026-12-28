@@ -20,6 +20,8 @@ Tidak ada halaman fanfic, dan tidak ada daftar putih arsip luar.
 
 Semua halaman memakai `<meta name="robots" content="noindex, nofollow">`. `public/robots.txt` berisi `User-agent: *` dan `Disallow: /`.
 
+Setiap halaman juga menampilkan footer daftar pustaka yang menautkan ke [Daftar pustaka](https://ropzten.github.io/daftar-pustaka/) dan [Fanfic book](https://ropzten.github.io/fanfic-book/). Baihe book ditandai sebagai situs yang sedang dibuka.
+
 ## Pengembangan
 
 ```bash

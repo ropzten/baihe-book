@@ -107,6 +107,12 @@ if (existsSync(dist)) {
   if (!homeBundle.includes("10.256") && !homeBundle.includes("10256")) {
     fail("built JS is missing the updated novel count");
   }
+  if (!homeBundle.includes("https://ropzten.github.io/daftar-pustaka/") || !homeBundle.includes("https://ropzten.github.io/fanfic-book/")) {
+    fail("built JS is missing the library footer links");
+  }
+  if (!homeBundle.includes("Daftar pustaka kita") || !homeBundle.includes("Baihe book")) {
+    fail("built JS is missing the library footer labels");
+  }
 }
 
 if (errors.length) {
